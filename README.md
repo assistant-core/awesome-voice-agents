@@ -4,7 +4,7 @@
 
 > Open-source frameworks, models, tools and guides for building AI agents you can talk to, from phone bots to AI toys, robots and smart-home devices, including Vietnamese.
 
-A voice agent listens, thinks and answers out loud quickly enough to feel like a conversation. Building one means more than an LLM: you need audio transport, voice activity detection, streaming speech recognition, turn detection, speech synthesis, interruption handling and a way to test it all. This list collects the open-source projects and services we found useful for each of those parts, with areas other lists skip: **[Vietnamese speech](#vietnamese-voice)**, **[devices and IoT](#devices-and-iot)** (XiaoZhi ESP32, AI toys, robots, wearables, smart home), and **[speaker recognition (voiceprint)](#speaker-recognition-voiceprint)**.
+A voice agent listens, thinks and answers out loud quickly enough to feel like a conversation. Building one means more than an LLM: you need audio transport, voice activity detection, streaming speech recognition, turn detection, speech synthesis, interruption handling and a way to test it all. This list collects the open-source projects and services we found useful for each of those parts, including Vietnamese speech, devices and IoT (XiaoZhi ESP32, AI toys, robots, wearables, smart home) and speaker recognition (voiceprint).
 
 Every entry was checked before it went in: each GitHub repository exists under its current name and is not archived, and each Hugging Face model or dataset is live. A few projects without recent commits stay because they are still common references. Licences are mentioned when the model weights are more restrictive than the code. Maintained by [Assistant Core](https://github.com/assistant-core).
 
