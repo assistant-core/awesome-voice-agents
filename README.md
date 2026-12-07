@@ -1,5 +1,7 @@
 # Awesome Voice Agents [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
+**English** · [Tiếng Việt](README.vi.md)
+
 > Open-source frameworks, models, tools and guides for building AI agents you can talk to, from phone bots to AI toys, robots and smart-home devices, including Vietnamese.
 
 A voice agent listens, thinks and answers out loud quickly enough to feel like a conversation. Building one means more than an LLM: you need audio transport, voice activity detection, streaming speech recognition, turn detection, speech synthesis, interruption handling and a way to test it all. This list collects the open-source projects and services we found useful for each of those parts, with areas other lists skip: **[Vietnamese speech](#vietnamese-voice)**, **[devices and IoT](#devices-and-iot)** (XiaoZhi ESP32, AI toys, robots, wearables, smart home), and **[speaker recognition (voiceprint)](#speaker-recognition-voiceprint)**.
@@ -514,7 +516,7 @@ Desktop and companion robots, where the agent also moves: the LLM calls tools fo
 
 ## Vietnamese voice
 
-Models, data and services for Vietnamese agents. Check each model card before commercial use: several of the best Vietnamese models are non-commercial.
+Models, data and services for Vietnamese agents. Check each model card before commercial use: several of the best Vietnamese models are non-commercial. This section is also in the [Vietnamese guide](README.vi.md#giọng-nói-tiếng-việt).
 
 ### Vietnamese speech-to-text
 

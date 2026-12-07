@@ -27,6 +27,7 @@ We leave out: landing pages without docs or an API, wrappers that add little to 
 3. Write the description yourself. Say what it is and why an agent builder would care; skip "state-of-the-art", "blazing fast" and emoji.
 4. If the licence needs explaining (code and weights differ, non-commercial terms), add one short sentence to the description.
 5. Add new rows at the end of the table unless the section is ordered by another rule.
+6. Adding to the **Vietnamese voice** section? Add the same row to the same table in [README.vi.md](README.vi.md), with the description in Vietnamese. If you don't write Vietnamese, copy the English description and a maintainer will translate it. Other sections exist only in README.md.
 
 ## Pull requests
 

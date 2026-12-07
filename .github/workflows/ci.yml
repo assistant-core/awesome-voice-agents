@@ -23,7 +23,7 @@ jobs:
         with:
           # Keep in step with the syntax lychee.toml uses.
           lycheeVersion: v0.24.2
-          args: --config lychee.toml --no-progress README.md CONTRIBUTING.md
+          args: --config lychee.toml --no-progress README.md README.vi.md CONTRIBUTING.md
           fail: true
         env:
           # Raises GitHub's rate limit for github.com links.
@@ -55,4 +55,5 @@ jobs:
         with:
           globs: |
             README.md
+            README.vi.md
             CONTRIBUTING.md
