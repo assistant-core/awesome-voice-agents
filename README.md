@@ -1,8 +1,8 @@
 # Awesome Voice Agents [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> Open-source frameworks, models, tools and guides for building AI agents you can talk to, from phone bots to ESP32 speakers, including Vietnamese.
+> Open-source frameworks, models, tools and guides for building AI agents you can talk to, from phone bots to AI toys, robots and smart-home devices, including Vietnamese.
 
-A voice agent listens, thinks and answers out loud quickly enough to feel like a conversation. Building one means more than an LLM: you need audio transport, voice activity detection, streaming speech recognition, turn detection, speech synthesis, interruption handling and a way to test it all. This list collects the open-source projects and services we found useful for each of those parts, with areas other lists skip: **[Vietnamese speech](#vietnamese-voice)**, **[on-device and embedded agents](#on-device-and-embedded)** and **[speaker recognition (voiceprint)](#speaker-recognition-voiceprint)**.
+A voice agent listens, thinks and answers out loud quickly enough to feel like a conversation. Building one means more than an LLM: you need audio transport, voice activity detection, streaming speech recognition, turn detection, speech synthesis, interruption handling and a way to test it all. This list collects the open-source projects and services we found useful for each of those parts, with areas other lists skip: **[Vietnamese speech](#vietnamese-voice)**, **[devices and IoT](#devices-and-iot)** (XiaoZhi ESP32, AI toys, robots, wearables, smart home), and **[speaker recognition (voiceprint)](#speaker-recognition-voiceprint)**.
 
 Every entry was checked before it went in: each GitHub repository exists under its current name and is not archived, and each Hugging Face model or dataset is live. A few projects without recent commits stay because they are still common references. Licences are mentioned when the model weights are more restrictive than the code. Maintained by [Assistant Core](https://github.com/assistant-core).
 
@@ -34,9 +34,13 @@ Every entry was checked before it went in: each GitHub repository exists under i
   - [Full-duplex and speech-to-speech](#full-duplex-and-speech-to-speech)
   - [Commercial realtime APIs](#commercial-realtime-apis)
 - [Wake word](#wake-word)
-- [On-device and embedded](#on-device-and-embedded)
-  - [ESP32 and microcontrollers](#esp32-and-microcontrollers)
-  - [Home Assistant and smart speakers](#home-assistant-and-smart-speakers)
+- [Devices and IoT](#devices-and-iot)
+  - [XiaoZhi ecosystem](#xiaozhi-ecosystem)
+  - [ESP32 and microcontroller SDKs](#esp32-and-microcontroller-sdks)
+  - [AI toys and companions](#ai-toys-and-companions)
+  - [Robots](#robots)
+  - [Wearables](#wearables)
+  - [Smart home](#smart-home)
   - [Desktops, phones and local servers](#desktops-phones-and-local-servers)
 - [Vietnamese voice](#vietnamese-voice)
   - [Vietnamese speech-to-text](#vietnamese-speech-to-text)
@@ -379,32 +383,99 @@ One model listens and speaks directly, without a separate STT → LLM → TTS ch
 | [Porcupine](https://github.com/Picovoice/porcupine) | ![GitHub stars](https://badgen.net/github/stars/Picovoice/porcupine) | Commercial on-device wake-word engine, free for personal use. |
 | [ESP-SR](https://github.com/espressif/esp-sr) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-sr) | Espressif's speech library: WakeNet wake words, MultiNet commands and an audio front end. |
 
-## On-device and embedded
+## Devices and IoT
 
-Agents that live in a speaker, toy or watch. Most ESP32 designs stream audio to a server; some run wake word and VAD on the chip.
+Voice agents in hardware: AI toys and companions, desktop robots (embodied AI), wearables, smart speakers and other smart-home and IoT devices (AIoT). Most designs keep the microphone, wake word, echo cancellation and audio codec on the device and stream audio to a server that runs STT, the LLM and TTS (or a speech-to-speech model). The device then exposes its hardware (volume, lights, servos, camera) as tools the LLM can call, increasingly over MCP.
 
-### ESP32 and microcontrollers
+### XiaoZhi ecosystem
+
+[XiaoZhi](https://github.com/78/xiaozhi-esp32) is the most widely used open firmware for ESP32 voice assistants, and other projects reuse its protocol. How the pieces fit:
+
+- **Device:** wakes on a keyword with ESP-SR, encodes speech as Opus (16 kHz, 60 ms frames) and streams it over **WebSocket** or **MQTT + UDP**. Boards with hardware echo cancellation support full-duplex conversation, so the user can interrupt.
+- **Server:** receives the audio, runs a cascade or a realtime model, and streams Opus back with JSON messages for the transcript, subtitles and the face to show (`stt`, `tts`, `llm` with an emotion).
+- **Device MCP:** the firmware is an MCP server. The backend calls `tools/list` and `tools/call` over the same connection to turn the volume, move servos or take a photo.
+- **Cloud MCP endpoint:** tools on your computer or server connect to an MCP endpoint, so the LLM can also send email, search a knowledge base or control a smart home.
+- **OTA endpoint:** on boot the device fetches its WebSocket or MQTT address, activation code and firmware updates from an HTTP endpoint, which is how you point it at a self-hosted server.
 
 | Name | Stars | Description |
 | :--- | :--- | :--- |
-| [XiaoZhi ESP32](https://github.com/78/xiaozhi-esp32) | ![GitHub stars](https://badgen.net/github/stars/78/xiaozhi-esp32) | Popular open firmware for ESP32 voice assistants: wake word on device, streaming to an LLM server, MCP for device control, many supported boards. |
-| [xiaozhi-esp32-server](https://github.com/xinnan-tech/xiaozhi-esp32-server) | ![GitHub stars](https://badgen.net/github/stars/xinnan-tech/xiaozhi-esp32-server) | Self-hosted backend for XiaoZhi devices with pluggable STT, LLM and TTS. |
-| [py-xiaozhi](https://github.com/huangjunsen0406/py-xiaozhi) | ![GitHub stars](https://badgen.net/github/stars/huangjunsen0406/py-xiaozhi) | XiaoZhi client in Python for desktops and Linux boards. |
+| [XiaoZhi guides](https://docs.xiaozhi.me/en/) | – | Official documentation: flashing firmware, breadboard builds and the console at xiaozhi.me. |
+| [XiaoZhi ESP32](https://github.com/78/xiaozhi-esp32) | ![GitHub stars](https://badgen.net/github/stars/78/xiaozhi-esp32) | MIT firmware for ESP32, C3, C5, C6, S3 and P4: offline wake word, WebSocket or MQTT + UDP transport, full-duplex on boards with echo cancellation, device-side MCP, speaker ID with 3D-Speaker, screens, cameras and 4G. Over 130 boards, including the Otto and ElectronBot robots and the ESP-Hi robot dog. |
+| [WebSocket protocol](https://github.com/78/xiaozhi-esp32/blob/main/docs/websocket.md) | – | The device–server protocol: hello handshake, Opus audio frames, listen/stt/tts/llm messages and MCP payloads. The starting point for writing a compatible server or client. |
+| [Device MCP guide](https://github.com/78/xiaozhi-esp32/blob/main/docs/mcp-usage.md) | – | How to register tools on the device (`AddTool`, user-only tools) and how the backend discovers and calls them. |
+| [Custom board guide](https://github.com/78/xiaozhi-esp32/blob/main/docs/custom-board.md) | – | How to add your own hardware: audio codec, display, buttons and LEDs. |
+| [xiaozhi-esp32-server](https://github.com/xinnan-tech/xiaozhi-esp32-server) | ![GitHub stars](https://badgen.net/github/stars/xinnan-tech/xiaozhi-esp32-server) | The most complete self-hosted server (Python, with a Java/Vue management console): pluggable ASR, LLM, vision LLM and TTS, multi-user voiceprint recognition, memory, RAGFlow knowledge base, MCP endpoint and MQTT + UDP gateway. Docs mainly in Chinese. |
+| [xiaozhi-esp32-server-java](https://github.com/joey-zhou/xiaozhi-esp32-server-java) | ![GitHub stars](https://badgen.net/github/stars/joey-zhou/xiaozhi-esp32-server-java) | Java server and management platform: device monitoring, custom voices, role switching and conversation history. |
+| [xiaozhi-esp32-server-golang](https://github.com/hackers365/xiaozhi-esp32-server-golang) | ![GitHub stars](https://badgen.net/github/stars/hackers365/xiaozhi-esp32-server-golang) | Go server with WebSocket and MQTT + UDP, voiceprint recognition, voice cloning, knowledge base and remote MCP. |
+| [xiaozhi-server-go](https://github.com/AnimeAIChat/xiaozhi-server-go) | ![GitHub stars](https://badgen.net/github/stars/AnimeAIChat/xiaozhi-server-go) | Another Go implementation of the XiaoZhi server. |
+| [xiaozhi-mqtt-gateway](https://github.com/78/xiaozhi-mqtt-gateway) | ![GitHub stars](https://badgen.net/github/stars/78/xiaozhi-mqtt-gateway) | MQTT + UDP gateway that load-balances devices across WebSocket backends. |
+| [py-xiaozhi](https://github.com/huangjunsen0406/py-xiaozhi) | ![GitHub stars](https://badgen.net/github/stars/huangjunsen0406/py-xiaozhi) | Python client that turns a desktop or Linux board into a XiaoZhi device, with MCP tools and IoT control. |
+| [xiaozhi-android-client](https://github.com/TOM88812/xiaozhi-android-client) | ![GitHub stars](https://badgen.net/github/stars/TOM88812/xiaozhi-android-client) | Flutter voice client for Android and iOS that speaks the XiaoZhi protocol. |
+| [xiaozhi-ios](https://github.com/goodko/xiaozhi-ios) | ![GitHub stars](https://badgen.net/github/stars/goodko/xiaozhi-ios) | SwiftUI client with a Live2D avatar, realtime voice and MCP tools. |
+| [xiaozhi-linux](https://github.com/100askTeam/xiaozhi-linux) | ![GitHub stars](https://badgen.net/github/stars/100askTeam/xiaozhi-linux) | XiaoZhi client for embedded Linux boards. |
+| [xiaozhi-sf32](https://github.com/78/xiaozhi-sf32) | ![GitHub stars](https://badgen.net/github/stars/78/xiaozhi-sf32) | XiaoZhi on SiFli SF32 Bluetooth chips. |
+| [solution-xiaozhiAI](https://github.com/QuecPython/solution-xiaozhiAI) | ![GitHub stars](https://badgen.net/github/stars/QuecPython/solution-xiaozhiAI) | XiaoZhi on Quectel 4G modules with QuecPython. |
+| [mcp-calculator](https://github.com/78/mcp-calculator) | ![GitHub stars](https://badgen.net/github/stars/78/mcp-calculator) | Sample that connects local MCP tools to a XiaoZhi MCP endpoint over WebSocket. |
+| [mcp-endpoint-server](https://github.com/xinnan-tech/mcp-endpoint-server) | ![GitHub stars](https://badgen.net/github/stars/xinnan-tech/mcp-endpoint-server) | Self-hosted MCP endpoint, so your own tools can register with a self-hosted XiaoZhi server. |
+| [xiaozhi-mcphub](https://github.com/huangjunsen0406/xiaozhi-mcphub) | ![GitHub stars](https://badgen.net/github/stars/huangjunsen0406/xiaozhi-mcphub) | MCP bridge that connects many MCP servers to XiaoZhi. |
+| [ha-mcp-for-xiaozhi](https://github.com/c1pher-cn/ha-mcp-for-xiaozhi) | ![GitHub stars](https://badgen.net/github/stars/c1pher-cn/ha-mcp-for-xiaozhi) | Home Assistant integration that exposes your home to XiaoZhi as MCP tools. |
+| [xiaozhi-esphome](https://github.com/RealDeco/xiaozhi-esphome) | ![GitHub stars](https://badgen.net/github/stars/RealDeco/xiaozhi-esphome) | ESPHome configs that turn XiaoZhi hardware into Home Assistant voice satellites. |
+| [xiaozhi-hub-server](https://github.com/justhalfbit/xiaozhi-hub-server) | ![GitHub stars](https://badgen.net/github/stars/justhalfbit/xiaozhi-hub-server) | Voice hub that routes requests by name to Claude Code or different LLMs, with a management console. |
+| [xiaozhi-assets-generator](https://github.com/78/xiaozhi-assets-generator) | ![GitHub stars](https://badgen.net/github/stars/78/xiaozhi-assets-generator) | Web tool for custom wake words, fonts, emoji and backgrounds. |
+
+### ESP32 and microcontroller SDKs
+
+| Name | Stars | Description |
+| :--- | :--- | :--- |
 | [LiveKit ESP32 SDK](https://github.com/livekit/client-sdk-esp32) | ![GitHub stars](https://badgen.net/github/stars/livekit/client-sdk-esp32) | Puts an ESP32-S3 or P4 in a LiveKit room to talk to LiveKit Agents. Developer preview. |
 | [Pipecat ESP32](https://github.com/pipecat-ai/pipecat-esp32) | ![GitHub stars](https://badgen.net/github/stars/pipecat-ai/pipecat-esp32) | Pipecat client SDK for ESP32 over WebRTC. |
 | [OpenAI Realtime Embedded](https://github.com/openai/openai-realtime-embedded) | ![GitHub stars](https://badgen.net/github/stars/openai/openai-realtime-embedded) | Realtime API on microcontrollers over WebRTC. |
 | [ESP WebRTC Solution](https://github.com/espressif/esp-webrtc-solution) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-webrtc-solution) | Espressif's WebRTC stack for ESP32, with demos for the OpenAI Realtime API and Agora voice agents. |
-| [ElatoAI](https://github.com/akdeb/ElatoAI) | ![GitHub stars](https://badgen.net/github/stars/akdeb/ElatoAI) | ESP32 firmware and server for AI toys and companions on OpenAI, Gemini, ElevenLabs and other realtime APIs. |
-| [EchoKit Box](https://github.com/second-state/echokit_box) | ![GitHub stars](https://badgen.net/github/stars/second-state/echokit_box) | ESP32 firmware for the EchoKit voice device. GPL-3.0. |
+| [EchoKit Box](https://github.com/second-state/echokit_box) | ![GitHub stars](https://badgen.net/github/stars/second-state/echokit_box) | ESP32 firmware for the EchoKit voice device; pairs with EchoKit Server. GPL-3.0. |
 | [ESP-ADF](https://github.com/espressif/esp-adf) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-adf) | Espressif's audio framework: codecs, pipelines and echo cancellation. |
 | [ESP-Skainet](https://github.com/espressif/esp-skainet) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-skainet) | Espressif's offline voice assistant reference. |
+| [ESP-BOX](https://github.com/espressif/esp-box) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-box) | Espressif's ESP32-S3-BOX development kit, with microphones, speaker and screen: a common first target for XiaoZhi and other voice firmware. |
 | [StackFlow](https://github.com/m5stack/StackFlow) | ![GitHub stars](https://badgen.net/github/stars/m5stack/StackFlow) | M5Stack's on-device AI framework (ASR, LLM, TTS) for its LLM modules. |
+| [TuyaOpen](https://github.com/tuya/TuyaOpen) | ![GitHub stars](https://badgen.net/github/stars/tuya/TuyaOpen) | Tuya's open AI + IoT SDK for its T-series chips and ESP32: wake word, ASR, TTS and LLM agents, with Tuya Cloud for remote control and OTA. |
 
-### Home Assistant and smart speakers
+### AI toys and companions
+
+Talking plush toys, desk companions and kids' devices. Most stream to a cloud model; check what audio leaves the device and who stores it before building one for children.
+
+| Name | Stars | Description |
+| :--- | :--- | :--- |
+| [ElatoAI](https://github.com/akdeb/ElatoAI) | ![GitHub stars](https://badgen.net/github/stars/akdeb/ElatoAI) | ESP32 firmware and server for AI toys and companions on OpenAI, Gemini, ElevenLabs and other realtime APIs. |
+| [OpenToys](https://github.com/akdeb/OpenToys) | ![GitHub stars](https://badgen.net/github/stars/akdeb/OpenToys) | Local-first AI toys and companions: an ESP32 talks to models running on your own Mac. |
+| [FoloToy self-hosting](https://github.com/FoloToy/folotoy-server-self-hosting) | ![GitHub stars](https://badgen.net/github/stars/FoloToy/folotoy-server-self-hosting) | Configs for running the server behind FoloToy's AI toys yourself, with your own STT, LLM and TTS. GPL-3.0. |
+
+### Robots
+
+Desktop and companion robots, where the agent also moves: the LLM calls tools for motors, expressions and the camera.
+
+| Name | Stars | Description |
+| :--- | :--- | :--- |
+| [Reachy Mini conversation app](https://github.com/pollen-robotics/reachy_mini_conversation_app) | ![GitHub stars](https://badgen.net/github/stars/pollen-robotics/reachy_mini_conversation_app) | Realtime voice and vision for the Reachy Mini desktop robot, with personality-aware tools and choreographed motion. Apache-2.0. |
+| [Reachy Mini SDK](https://github.com/pollen-robotics/reachy_mini) | ![GitHub stars](https://badgen.net/github/stars/pollen-robotics/reachy_mini) | Python SDK for Pollen Robotics and Hugging Face's open-source desktop robot. |
+| [Reachy Mini talks with an open realtime voice](https://pollen-robotics.com/reachy-mini/blog/open-realtime-voice/) | – | How Pollen moved the conversation app to an open speech-to-speech stack. |
+| [StackChan (M5Stack)](https://github.com/m5stack/StackChan) | ![GitHub stars](https://badgen.net/github/stars/m5stack/StackChan) | Official firmware, app and server for M5Stack's CoreS3-based desktop robot with an AI agent, expressions and two servos. |
+| [Stack-chan](https://github.com/stack-chan/stack-chan) | ![GitHub stars](https://badgen.net/github/stars/stack-chan/stack-chan) | The original community M5Stack robot, programmed in JavaScript. |
+| [AI Stack-chan Ex](https://github.com/ronron-gh/AI_StackChan_Ex) | ![GitHub stars](https://badgen.net/github/stars/ronron-gh/AI_StackChan_Ex) | Stack-chan firmware with many AI and speech services and YAML configuration (docs in Japanese). |
+| [stackchan-mcp](https://github.com/kisaragi-mochi/stackchan-mcp) | ![GitHub stars](https://badgen.net/github/stars/kisaragi-mochi/stackchan-mcp) | MCP gateway that lets any MCP client move, see through and speak with a StackChan running XiaoZhi. |
+| [Otto + XiaoZhi](https://github.com/txp666/ottodiy-docs) | ![GitHub stars](https://badgen.net/github/stars/txp666/ottodiy-docs) | Docs for the open Otto walking robot driven by XiaoZhi voice and MCP. |
+| [wire-pod](https://github.com/kercre123/wire-pod) | ![GitHub stars](https://badgen.net/github/stars/kercre123/wire-pod) | Free server that brings voice commands back to Anki Vector robots, with optional LLM answers. |
+
+### Wearables
+
+| Name | Stars | Description |
+| :--- | :--- | :--- |
+| [Omi](https://github.com/BasedHardware/omi) | ![GitHub stars](https://badgen.net/github/stars/BasedHardware/omi) | Open-source AI wearable (nRF pendant firmware, ESP32-S3 glasses) and apps that transcribe conversations into searchable memory, with an API and MCP server. MIT. |
+
+### Smart home
 
 | Name | Stars | Description |
 | :--- | :--- | :--- |
 | [Home Assistant Assist](https://www.home-assistant.io/voice_control/) | – | Local voice control with pluggable STT, TTS and LLM conversation agents. |
+| [Home Assistant Voice PE](https://github.com/esphome/home-assistant-voice-pe) | ![GitHub stars](https://badgen.net/github/stars/esphome/home-assistant-voice-pe) | ESPHome firmware for the open Home Assistant Voice Preview Edition speaker. |
 | [Wyoming protocol](https://github.com/OHF-Voice/wyoming) | ![GitHub stars](https://badgen.net/github/stars/OHF-Voice/wyoming) | Simple peer-to-peer protocol that connects wake word, STT and TTS services to Home Assistant. |
 | [Linux Voice Assistant](https://github.com/OHF-Voice/linux-voice-assistant) | ![GitHub stars](https://badgen.net/github/stars/OHF-Voice/linux-voice-assistant) | Voice satellite for Home Assistant on Linux using the ESPHome protocol. |
 | [OpenVoiceOS](https://github.com/OpenVoiceOS/ovos-core) | ![GitHub stars](https://badgen.net/github/stars/OpenVoiceOS/ovos-core) | Open voice assistant platform, successor to Mycroft. |
