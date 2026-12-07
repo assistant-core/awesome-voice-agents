@@ -4,7 +4,7 @@
 
 > Framework, model, công cụ và tài liệu mã nguồn mở để xây AI agent nói chuyện được bằng giọng nói, từ bot gọi điện thoại đến đồ chơi AI, robot và thiết bị nhà thông minh.
 
-Bản tiếng Việt này là **phần hướng dẫn**: giải thích cách một voice agent hoạt động, gợi ý nên bắt đầu từ đâu, và liệt kê đầy đủ tài nguyên cho tiếng Việt. Danh sách đầy đủ gần 300 project nằm ở [bản tiếng Anh](README.md); mỗi nhóm bên dưới có link thẳng tới bảng tương ứng.
+Bản tiếng Việt này là **phần hướng dẫn**: giải thích cách một voice agent hoạt động, gợi ý nên bắt đầu từ đâu, và liệt kê đầy đủ tài nguyên cho tiếng Việt. Danh sách đầy đủ hơn 300 project nằm ở [bản tiếng Anh](README.md); mỗi nhóm bên dưới có link thẳng tới bảng tương ứng.
 
 Mọi mục đều được kiểm tra trước khi đưa vào: repo GitHub còn tồn tại đúng tên và không bị archive, model và dataset trên Hugging Face còn truy cập được. Danh sách do [Assistant Core](https://github.com/assistant-core) duy trì.
 
@@ -134,9 +134,8 @@ Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện đư
 
 | Tên | Sao | Giấy phép | Mô tả |
 | :--- | :--- | :--- | :--- |
-| [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) | ![GitHub stars](https://badgen.net/github/stars/pnnbao97/VieNeu-TTS) | Apache-2.0 | TTS tiếng Việt, clone giọng tức thì, chạy thời gian thực trên CPU; có bản GGUF cho thiết bị. |
+| [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) | ![GitHub stars](https://badgen.net/github/stars/pnnbao97/VieNeu-TTS) | Apache-2.0 | TTS tiếng Việt, clone giọng tức thì, chạy thời gian thực trên CPU; có bản GGUF cho thiết bị. Các bản GGUF của model 0.3B chỉ dùng phi thương mại (CC-BY-NC-4.0). |
 | [F5-TTS Vietnamese](https://huggingface.co/hynt/F5-TTS-Vietnamese-ViVoice) | Hugging Face | CC-BY-NC-SA-4.0 | F5-TTS fine-tune trên bộ viVoice; clone giọng zero-shot tự nhiên. |
-| [ZaloPay Vietnamese TTS](https://huggingface.co/zalopay/vietnamese-tts) | Hugging Face | CC-BY-4.0 | Model tiếng Việt dựa trên F5-TTS, do ZaloPay phát hành. |
 | [VietTTS](https://github.com/dangvansam/viet-tts) | ![GitHub stars](https://badgen.net/github/stars/dangvansam/viet-tts) | Apache-2.0 | TTS tiếng Việt có clone giọng và API tương thích OpenAI. |
 | [viXTTS](https://huggingface.co/capleaf/viXTTS) | Hugging Face | CPML | XTTS-v2 fine-tune cho tiếng Việt. Kế thừa giấy phép CPML nên không dùng thương mại được. |
 | [IndexTTS-2 Vietnamese](https://huggingface.co/dinhthuan/index-tts-2-vietnamese) | Hugging Face | Apache-2.0 | IndexTTS-2 fine-tune cho tiếng Việt. |
@@ -145,6 +144,9 @@ Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện đư
 | [OmniVoice Vietnamese](https://huggingface.co/splendor1811/omnivoice-vietnamese) | Hugging Face | Apache-2.0 | OmniVoice fine-tune trên 1.000 giờ tiếng Việt để clone giọng. |
 | [Kokoro Vietnamese](https://github.com/iamdinhthuan/Kokoro-Vietnamese) | ![GitHub stars](https://badgen.net/github/stars/iamdinhthuan/Kokoro-Vietnamese) | Apache-2.0 (weights) | Kokoro fine-tune cho tiếng Việt, có checkpoint PyTorch và ONNX cùng nhiều bộ giọng. |
 | [ZipVoice Vietnamese](https://huggingface.co/hynt/ZipVoice-Vietnamese-2500h) | Hugging Face | CC-BY-NC-SA-4.0 | ZipVoice (123M, flow matching) fine-tune trên 2.500 giờ tiếng Việt để clone giọng zero-shot. |
+| [V-TTS](https://github.com/tronghieuit/v-tts) | ![GitHub stars](https://badgen.net/github/stars/tronghieuit/v-tts) | CC-BY-NC-4.0 | TTS tiếng Việt nhỏ gọn (74,8M tham số) chạy trên CPU, có sẵn năm giọng miền Bắc và miền Nam, clone giọng zero-shot từ vài giây audio. |
+| [Gwen-TTS](https://github.com/ggroup-ai-lab/gwen-tts) | ![GitHub stars](https://badgen.net/github/stars/ggroup-ai-lab/gwen-tts) | MIT | Qwen3-TTS 0.6B fine-tune để clone giọng tiếng Việt, của nhóm làm Gipformer. Huấn luyện trên khoảng 1.000 giờ audio thu thập từ TikTok. |
+| [ViZipVoice](https://github.com/iamdinhthuan/ViZipvoice) | ![GitHub stars](https://badgen.net/github/stars/iamdinhthuan/ViZipvoice) | Apache-2.0 | ZipVoice fine-tune trên khoảng 6.500 giờ tiếng Việt và 500 giờ tiếng Anh để clone giọng zero-shot, có sẵn bước chuẩn hoá văn bản tiếng Việt. Model card không nói dữ liệu huấn luyện lấy từ đâu. |
 
 ### Dữ liệu và benchmark tiếng Việt
 
@@ -164,6 +166,7 @@ Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện đư
 | [Vietnamese ASR leaderboard](https://huggingface.co/datasets/VietAudio-team/Vietnamese-asr-leaderboard) | Hugging Face | Apache-2.0 | Kết quả của các hệ thống ASR mở và thương mại trên các bộ test tiếng Việt. |
 | [Dolly-Audio](https://huggingface.co/datasets/dolly-vn/dolly-audio-1000h-vietnamese) | Hugging Face | Not stated | Khoảng 1.000 giờ giọng nói tiếng Việt nhiều người đọc, dùng cho TTS. |
 | [vi-asr-bench](https://github.com/nhathoang0110/vi-asr-bench) | ![GitHub stars](https://badgen.net/github/stars/nhathoang0110/vi-asr-bench) | Apache-2.0 | Bộ đánh giá ASR tiếng Việt tái lập được: 14 bộ test công khai, một bộ chuẩn hoá văn bản chung, và công bố transcript của mọi model mở và API được chấm. |
+| [VietSpeech](https://huggingface.co/datasets/NhutP/VietSpeech) | Hugging Face | Apache-2.0 | Khoảng 1.100 giờ dữ liệu ASR tiếng Việt từ mạng xã hội, đủ giọng Bắc, Trung, Nam. Cần đăng nhập Hugging Face để tải. |
 
 ### Công cụ tiếng Việt
 

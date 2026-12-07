@@ -577,9 +577,8 @@ Models, data and services for Vietnamese agents. Check each model card before co
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
-| [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) | ![GitHub stars](https://badgen.net/github/stars/pnnbao97/VieNeu-TTS) | Apache-2.0 | Vietnamese TTS with instant voice cloning that runs in real time on CPU; GGUF builds for devices. |
+| [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) | ![GitHub stars](https://badgen.net/github/stars/pnnbao97/VieNeu-TTS) | Apache-2.0 | Vietnamese TTS with instant voice cloning that runs in real time on CPU; GGUF builds for devices. The 0.3B model's GGUF builds are non-commercial (CC-BY-NC-4.0). |
 | [F5-TTS Vietnamese](https://huggingface.co/hynt/F5-TTS-Vietnamese-ViVoice) | Hugging Face | CC-BY-NC-SA-4.0 | F5-TTS fine-tuned on the viVoice dataset; natural zero-shot cloning. |
-| [ZaloPay Vietnamese TTS](https://huggingface.co/zalopay/vietnamese-tts) | Hugging Face | CC-BY-4.0 | F5-TTS-based Vietnamese model from ZaloPay. |
 | [VietTTS](https://github.com/dangvansam/viet-tts) | ![GitHub stars](https://badgen.net/github/stars/dangvansam/viet-tts) | Apache-2.0 | Vietnamese TTS with voice cloning and an OpenAI-compatible API. |
 | [viXTTS](https://huggingface.co/capleaf/viXTTS) | Hugging Face | CPML | XTTS-v2 fine-tuned for Vietnamese. Inherits the non-commercial CPML licence. |
 | [IndexTTS-2 Vietnamese](https://huggingface.co/dinhthuan/index-tts-2-vietnamese) | Hugging Face | Apache-2.0 | IndexTTS-2 fine-tuned for Vietnamese. |
@@ -588,6 +587,9 @@ Models, data and services for Vietnamese agents. Check each model card before co
 | [OmniVoice Vietnamese](https://huggingface.co/splendor1811/omnivoice-vietnamese) | Hugging Face | Apache-2.0 | OmniVoice fine-tuned on 1,000 hours of Vietnamese for voice cloning. |
 | [Kokoro Vietnamese](https://github.com/iamdinhthuan/Kokoro-Vietnamese) | ![GitHub stars](https://badgen.net/github/stars/iamdinhthuan/Kokoro-Vietnamese) | Apache-2.0 (weights) | Kokoro fine-tuned for Vietnamese, with PyTorch and ONNX checkpoints and several voice packs. |
 | [ZipVoice Vietnamese](https://huggingface.co/hynt/ZipVoice-Vietnamese-2500h) | Hugging Face | CC-BY-NC-SA-4.0 | ZipVoice (123M, flow matching) fine-tuned on 2,500 hours of Vietnamese for zero-shot voice cloning. |
+| [V-TTS](https://github.com/tronghieuit/v-tts) | ![GitHub stars](https://badgen.net/github/stars/tronghieuit/v-tts) | CC-BY-NC-4.0 | Small Vietnamese TTS (74.8M parameters) that runs on CPU, with five built-in Northern and Southern voices and zero-shot cloning from a few seconds of audio. |
+| [Gwen-TTS](https://github.com/ggroup-ai-lab/gwen-tts) | ![GitHub stars](https://badgen.net/github/stars/ggroup-ai-lab/gwen-tts) | MIT | Qwen3-TTS 0.6B fine-tuned for Vietnamese voice cloning, from the team behind Gipformer. Trained on about 1,000 hours of audio collected from TikTok. |
+| [ViZipVoice](https://github.com/iamdinhthuan/ViZipvoice) | ![GitHub stars](https://badgen.net/github/stars/iamdinhthuan/ViZipvoice) | Apache-2.0 | ZipVoice fine-tuned on about 6,500 hours of Vietnamese and 500 of English for zero-shot voice cloning, with Vietnamese text normalisation built in. The card does not say where the training data came from. |
 
 ### Vietnamese datasets and benchmarks
 
@@ -607,6 +609,7 @@ Models, data and services for Vietnamese agents. Check each model card before co
 | [Vietnamese ASR leaderboard](https://huggingface.co/datasets/VietAudio-team/Vietnamese-asr-leaderboard) | Hugging Face | Apache-2.0 | Results of open and commercial ASR systems on Vietnamese test sets. |
 | [Dolly-Audio](https://huggingface.co/datasets/dolly-vn/dolly-audio-1000h-vietnamese) | Hugging Face | Not stated | About 1,000 hours of multi-speaker Vietnamese speech for TTS. |
 | [vi-asr-bench](https://github.com/nhathoang0110/vi-asr-bench) | ![GitHub stars](https://badgen.net/github/stars/nhathoang0110/vi-asr-bench) | Apache-2.0 | Reproducible Vietnamese ASR evaluation: 14 public test sets, one text normaliser, and the published transcripts of every open model and API it scores. |
+| [VietSpeech](https://huggingface.co/datasets/NhutP/VietSpeech) | Hugging Face | Apache-2.0 | About 1,100 hours of Vietnamese ASR data from social media, covering Northern, Central and Southern accents. Access needs a sign-in on Hugging Face. |
 
 ### Vietnamese tools
 
