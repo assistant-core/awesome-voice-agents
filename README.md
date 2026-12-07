@@ -12,6 +12,7 @@ Every entry was checked before it went in: each GitHub repository exists under i
 
 - [How a voice agent works](#how-a-voice-agent-works)
 - [Start here](#start-here)
+- [Comparing providers](#comparing-providers)
 - [Frameworks](#frameworks)
   - [Agent frameworks](#agent-frameworks)
   - [Self-hosted platforms](#self-hosted-platforms)
@@ -85,7 +86,7 @@ flowchart LR
 - **[TTS](#text-to-speech)** speaks the reply. Time to first audio matters more than total synthesis time.
 - **[Speaker recognition](#speaker-recognition-voiceprint)** (optional) tells who is talking, so the agent can personalise answers, ignore other voices or label speakers in a meeting.
 
-The alternative is a **[speech-to-speech model](#speech-to-speech-models)** that hears and speaks directly. It is faster and keeps tone of voice, but you get less control over exactly what is said, and fewer choices of model and voice.
+The alternative is a **[speech-to-speech model](#speech-to-speech-models)** that hears and speaks directly. It is faster and keeps tone of voice, but you get less control over exactly what is said, and fewer choices of model and voice. A newer variant splits the work: a full-duplex voice model keeps talking with the user while it delegates reasoning and tools to a separate backend model or to your own agent (see "Live or realtime?" under [Speech-to-speech models](#speech-to-speech-models)).
 
 Latency adds up across every stage, plus the network. Measure it end to end, from the moment the user stops speaking to the first audio they hear, and see [Evaluation and benchmarks](#evaluation-and-benchmarks) for tools that do it.
 
@@ -107,10 +108,25 @@ Common starting points for each need, not a ranking. Each name links to its entr
 | A phone number | [Twilio Media Streams](https://www.twilio.com/docs/voice/media-streams) or [jambonz](https://github.com/jambonz/jambonz-feature-server) to self-host | [Telephony and transport](#telephony-and-transport) |
 | Knowing who is speaking | [WeSpeaker](https://github.com/wenet-e2e/wespeaker) for voiceprints, [pyannote.audio](https://github.com/pyannote/pyannote-audio) for diarization | [Speaker recognition](#speaker-recognition-voiceprint) |
 | An ESP32 speaker, toy or robot | [XiaoZhi ESP32](https://github.com/78/xiaozhi-esp32) with [xiaozhi-esp32-server](https://github.com/xinnan-tech/xiaozhi-esp32-server) | [Devices and IoT](#devices-and-iot) |
-| Vietnamese | [PhoWhisper](https://huggingface.co/vinai/PhoWhisper-large) or [VietASR](https://github.com/dangvansam/viet-asr) to listen, [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) to speak | [Vietnamese voice](#vietnamese-voice) |
+| Vietnamese | [PhoWhisper](https://huggingface.co/vinai/PhoWhisper-large) or [VietASR](https://github.com/dangvansam/viet-asr) to listen, [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) to speak; [Soniox](https://soniox.com/platform/vietnamese) as a hosted streaming API for both | [Vietnamese voice](#vietnamese-voice) |
 | Tests before launch | [τ²-bench](https://github.com/sierra-research/tau2-bench) for tasks, [voicetest](https://github.com/voicetestdev/voicetest) for simulated calls | [Evaluation and benchmarks](#evaluation-and-benchmarks) |
 
 The **License** column shows the code licence GitHub detects, or the model-weights licence when that is stricter (for example `CC-BY-NC (weights)`). "Other" means a custom or undetected licence: read it before shipping. "Commercial" marks paid services.
+
+## Comparing providers
+
+Prices and benchmark results change too often to keep in a list. Check each provider's own pricing page and the leaderboards below when you choose.
+
+- **Compare like for like.** Speech-to-text is billed per hour of audio or per hour of connection, text-to-speech per character, token or minute of speech, and speech-to-speech per audio token or per minute. Work out the cost of one minute of conversation, including add-ons such as diarization.
+- **Check streaming.** An agent needs speech-to-text that returns partial results and text-to-speech that streams audio and can start from partial text.
+- **Self-hosted open models** have no per-minute fee: you pay for the hardware and for running them.
+- **Test on your own audio,** from the region you deploy in: latency and accuracy depend on language, accent, noise and network. For Vietnamese, build a small test set from real calls with several accents and some background noise.
+
+Leaderboards to start from:
+
+- [Coval benchmarks](https://github.com/coval-ai/benchmarks): continuously updated latency and accuracy results for speech-to-text, text-to-speech and speech-to-speech providers, with an open methodology.
+- [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard): word error rate and speed of open speech recognition models.
+- [TTS Arena](https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2): blind listener votes on text-to-speech models and services.
 
 ## Frameworks
 
@@ -374,6 +390,16 @@ For agents, look at time to first audio, streaming input (start speaking before 
 
 One model listens and speaks directly, without a separate STT → LLM → TTS chain. That cuts latency and keeps tone of voice, at the cost of less control over what the agent says.
 
+**Live or realtime?** The names are vendor branding, not architecture: Gemini *Live* works like OpenAI *Realtime*, and Azure Voice *Live* is something else again. What matters is who decides when to speak, where reasoning and tools run, and what tells you a reply is finished:
+
+| Shape | Examples | Turns | Reasoning and tools | End of a reply |
+| :--- | :--- | :--- | :--- | :--- |
+| Turn-based speech-to-speech | OpenAI Realtime API, Gemini Live API, xAI Grok Voice | The provider's VAD ends the user's turn; push-to-talk clients can commit audio or mark activity themselves | Inside the same voice model | A per-response event (`response.done`, `turn_complete`) |
+| Full duplex with delegation | OpenAI GPT-Live | The model listens while it speaks and decides when to talk; stream audio continuously and never commit | A separate backend: a Responses model with tools, or your own agent | No per-reply audio event: track playback on the client |
+| Managed voice layer | Azure Voice Live | Server-side turn detection, noise suppression and echo cancellation | A realtime model, or a text model wrapped in Azure speech-to-text and text-to-speech | Realtime-style events, mostly compatible with the Azure OpenAI Realtime API |
+
+A turn-based session is the simplest: speech, reasoning and tool calls happen in one place. Delegation fits when tools, permissions and state already live in a backend you run, and you want a voice that can overlap with the user in front of it. Interrupting the voice does not cancel delegated work, so ask for confirmation before tools that change anything. Moving between them is a migration, not a model swap: the events, tool flow and completion signals differ (see OpenAI's [migration guide](https://developers.openai.com/api/docs/guides/live-migration)).
+
 ### Full-duplex and speech-to-speech
 
 | Name | Stars | License | Description |
@@ -398,6 +424,9 @@ One model listens and speaks directly, without a separate STT → LLM → TTS ch
 | [Amazon Nova Sonic](https://aws.amazon.com/nova/models/) | – | Commercial | Speech-to-speech model on Bedrock. |
 | [Hume EVI](https://www.hume.ai/) | – | Commercial | Speech-to-speech interface that responds to the user's tone of voice. |
 | [Ultravox Realtime](https://www.ultravox.ai/) | – | Commercial | Hosted Ultravox with telephony. |
+| [OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live) | – | Commercial | Full-duplex voice model that listens while it speaks and hands reasoning and tools to a Responses model or to your own agent. Separate API and events from the Realtime API. |
+| [xAI Grok Voice](https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech) | – | Commercial | Grok speech-to-speech over a Realtime-style WebSocket, with server VAD, function calling and hosted search tools. |
+| [Azure Voice Live](https://learn.microsoft.com/azure/ai-services/speech-service/voice-live) | – | Commercial | Managed voice layer on Azure: realtime models or text models with Azure speech around them, plus server-side noise suppression, echo cancellation and avatars. |
 
 ## Wake word
 
@@ -447,6 +476,8 @@ Voice agents in hardware: AI toys and companions, desktop robots (embodied AI), 
 | [xiaozhi-esphome](https://github.com/RealDeco/xiaozhi-esphome) | ![GitHub stars](https://badgen.net/github/stars/RealDeco/xiaozhi-esphome) | MIT | ESPHome configs that turn XiaoZhi hardware into Home Assistant voice satellites. |
 | [xiaozhi-hub-server](https://github.com/justhalfbit/xiaozhi-hub-server) | ![GitHub stars](https://badgen.net/github/stars/justhalfbit/xiaozhi-hub-server) | MIT | Voice hub that routes requests by name to Claude Code or different LLMs, with a management console. |
 | [xiaozhi-assets-generator](https://github.com/78/xiaozhi-assets-generator) | ![GitHub stars](https://badgen.net/github/stars/78/xiaozhi-assets-generator) | MIT | Web tool for custom wake words, fonts, emoji and backgrounds. |
+| [Assistant Core xiaozhi-esp32](https://github.com/assistant-core/xiaozhi-esp32) | ![GitHub stars](https://badgen.net/github/stars/assistant-core/xiaozhi-esp32) | MIT | XiaoZhi fork with Vietnamese defaults and extra boards, configured for the Assistant Core voice service; changes live on the `assistantcore` branch. From the maintainers of this list. |
+| [Assistant Core esp-wifi-connect](https://github.com/assistant-core/esp-wifi-connect) | ![GitHub stars](https://badgen.net/github/stars/assistant-core/esp-wifi-connect) | MIT | Fork of the XiaoZhi Wi-Fi setup portal, Vietnamese by default. From the maintainers of this list. |
 
 ### ESP32 and microcontroller SDKs
 
@@ -494,6 +525,7 @@ Desktop and companion robots, where the agent also moves: the LLM calls tools fo
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
 | [Omi](https://github.com/BasedHardware/omi) | ![GitHub stars](https://badgen.net/github/stars/BasedHardware/omi) | MIT | Open-source AI wearable (nRF pendant firmware, ESP32-S3 glasses) and apps that transcribe conversations into searchable memory, with an API and MCP server. |
+| [Assistant Core watch](https://github.com/assistant-core/watch) | ![GitHub stars](https://badgen.net/github/stars/assistant-core/watch) | MIT | Voice assistant apps for HarmonyOS and Wear OS smartwatches; talk to a hosted assistant over its Voice API (needs an Assistant Core account). From the maintainers of this list. |
 
 ### Smart home
 
@@ -513,10 +545,16 @@ Desktop and companion robots, where the agent also moves: the LLM calls tools fo
 | [Izwi](https://github.com/izwi-ai/izwi) | ![GitHub stars](https://badgen.net/github/stars/izwi-ai/izwi) | Apache-2.0 | Local STT, TTS, voice cloning and voice chat behind an OpenAI-compatible API. |
 | [Parlor](https://github.com/fikrikarim/parlor) | ![GitHub stars](https://badgen.net/github/stars/fikrikarim/parlor) | Apache-2.0 | On-device realtime multimodal voice assistant. |
 | [AIRI](https://github.com/moeru-ai/airi) | ![GitHub stars](https://badgen.net/github/stars/moeru-ai/airi) | MIT | Self-hosted AI companion with realtime voice chat and Live2D/VRM avatars. |
+| [Mochi (web)](https://github.com/assistant-core/character-web) | ![GitHub stars](https://badgen.net/github/stars/assistant-core/character-web) | MIT | Voice-first 3D character for the browser, with a small broker that gives the page a one-time session so the API key stays on the server (needs an Assistant Core account). From the maintainers of this list. |
+| [Mochi (iOS)](https://github.com/assistant-core/character-ios) | ![GitHub stars](https://badgen.net/github/stars/assistant-core/character-ios) | MIT | Native SwiftUI and Metal port of the same character. From the maintainers of this list. |
 
 ## Vietnamese voice
 
 Models, data and services for Vietnamese agents. Check each model card before commercial use: several of the best Vietnamese models are non-commercial. This section is also in the [Vietnamese guide](README.vi.md#giọng-nói-tiếng-việt).
+
+**Hosted models with Vietnamese support:** [Soniox](https://soniox.com/platform/vietnamese) for streaming STT and TTS, [ElevenLabs](https://elevenlabs.io/) for STT (Scribe) and low-latency TTS (Flash), and the speech-to-speech APIs [Gemini Live](https://aistudio.google.com/docs/live-api) and [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime). Try them on your own recordings: accuracy varies with accent, background noise and vocabulary.
+
+**Multilingual open models whose cards list Vietnamese:** speech-to-text [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR), [Cohere Transcribe](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026), [Nemotron ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), [Whisper](https://github.com/openai/whisper), [Moonshine](https://github.com/moonshine-ai/moonshine) and [sherpa-onnx](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-vi-2025-04-20) (Zipformer); text-to-speech [OmniVoice](https://github.com/k2-fsa/OmniVoice), [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5), [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), [Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN) (vi_VN voices) and [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) (research licence); speech input for an LLM [Ultravox](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b). Listing a language is not the same as handling it well: test before you choose.
 
 ### Vietnamese speech-to-text
 
@@ -529,6 +567,11 @@ Models, data and services for Vietnamese agents. Check each model card before co
 | [ViStreamASR](https://github.com/nguyenvulebinh/ViStreamASR) | ![GitHub stars](https://badgen.net/github/stars/nguyenvulebinh/ViStreamASR) | Not stated | Realtime streaming Vietnamese ASR. |
 | [wav2vec2 Vietnamese 250h](https://huggingface.co/nguyenvulebinh/wav2vec2-base-vietnamese-250h) | Hugging Face | CC-BY-NC-4.0 | wav2vec 2.0 fine-tuned on 250 hours of Vietnamese. |
 | [QUAN-Transcribe](https://github.com/qnguyen3/QUAN-Transcribe) | ![GitHub stars](https://badgen.net/github/stars/qnguyen3/QUAN-Transcribe) | Not stated | Fast Vietnamese ASR on an EmbeddingGemma backbone. |
+| [Parakeet CTC 0.6B Vietnamese](https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese) | Hugging Face | NVIDIA Open Model License | NVIDIA's Vietnamese–English code-switching ASR, trained on more than 2,000 hours, with punctuation and capitalisation; cleared for commercial use. |
+| [VietNote ASR](https://github.com/kaisye/vietnote-asr) | ![GitHub stars](https://badgen.net/github/stars/kaisye/vietnote-asr) | Apache-2.0 | Streaming Zipformer (78M) that runs on a single CPU core, catches English words mixed into Vietnamese, and writes numbers, punctuation and capitals; runs on sherpa-onnx. |
+| [ChunkFormer](https://github.com/khanld/chunkformer) | ![GitHub stars](https://badgen.net/github/stars/khanld/chunkformer) | CC-BY-4.0 (RNN-T weights) | Chunked Conformer for long recordings (ICASSP 2025), with Vietnamese CTC and RNN-T models, streaming and ONNX export. The CTC weights are non-commercial. |
+| [MOSS-Transcribe-Diarize Vietnamese](https://huggingface.co/hynt/MOSS-Transcribe-Diarize-Vietnamese-6000h) | Hugging Face | CC-BY-NC-SA-4.0 | MOSS-Transcribe-Diarize fine-tuned on about 6,000 hours of Vietnamese: transcripts with speaker labels for multi-speaker conversations. |
+| [Sherpa Vietnamese ASR](https://github.com/welcomyou/sherpa-vietnamese-asr) | ![GitHub stars](https://badgen.net/github/stars/welcomyou/sherpa-vietnamese-asr) | Other | Offline Vietnamese transcription and speaker diarization for Windows on CPU, as a desktop app or a local web service. |
 
 ### Vietnamese text-to-speech
 
@@ -541,6 +584,10 @@ Models, data and services for Vietnamese agents. Check each model card before co
 | [viXTTS](https://huggingface.co/capleaf/viXTTS) | Hugging Face | CPML | XTTS-v2 fine-tuned for Vietnamese. Inherits the non-commercial CPML licence. |
 | [IndexTTS-2 Vietnamese](https://huggingface.co/dinhthuan/index-tts-2-vietnamese) | Hugging Face | Apache-2.0 | IndexTTS-2 fine-tuned for Vietnamese. |
 | [vietTTS](https://github.com/NTT123/vietTTS) | ![GitHub stars](https://badgen.net/github/stars/NTT123/vietTTS) | MIT | Early Vietnamese TTS (duration model + HiFi-GAN); useful as a reference. |
+| [ZeroTTS](https://github.com/zeroweight-ai/ZeroTTS) | ![GitHub stars](https://badgen.net/github/stars/zeroweight-ai/ZeroTTS) | MIT | Zero-shot Vietnamese TTS (about 200M parameters) that clones a voice from a few seconds of audio and streams in real time on CPU through ONNX Runtime. |
+| [OmniVoice Vietnamese](https://huggingface.co/splendor1811/omnivoice-vietnamese) | Hugging Face | Apache-2.0 | OmniVoice fine-tuned on 1,000 hours of Vietnamese for voice cloning. |
+| [Kokoro Vietnamese](https://github.com/iamdinhthuan/Kokoro-Vietnamese) | ![GitHub stars](https://badgen.net/github/stars/iamdinhthuan/Kokoro-Vietnamese) | Apache-2.0 (weights) | Kokoro fine-tuned for Vietnamese, with PyTorch and ONNX checkpoints and several voice packs. |
+| [ZipVoice Vietnamese](https://huggingface.co/hynt/ZipVoice-Vietnamese-2500h) | Hugging Face | CC-BY-NC-SA-4.0 | ZipVoice (123M, flow matching) fine-tuned on 2,500 hours of Vietnamese for zero-shot voice cloning. |
 
 ### Vietnamese datasets and benchmarks
 
@@ -558,12 +605,15 @@ Models, data and services for Vietnamese agents. Check each model card before co
 | [VoxVietnam](https://huggingface.co/datasets/hustep-lab/VoxVietnam-Dataset) | Hugging Face | CC-BY-NC-4.0 | Multi-genre speaker recognition dataset: about 187,000 utterances from 1,406 speakers. |
 | [FLEURS](https://huggingface.co/datasets/google/fleurs) | Hugging Face | CC-BY-4.0 | Multilingual benchmark with a Vietnamese (vi_vn) split. |
 | [Vietnamese ASR leaderboard](https://huggingface.co/datasets/VietAudio-team/Vietnamese-asr-leaderboard) | Hugging Face | Apache-2.0 | Results of open and commercial ASR systems on Vietnamese test sets. |
+| [Dolly-Audio](https://huggingface.co/datasets/dolly-vn/dolly-audio-1000h-vietnamese) | Hugging Face | Not stated | About 1,000 hours of multi-speaker Vietnamese speech for TTS. |
+| [vi-asr-bench](https://github.com/nhathoang0110/vi-asr-bench) | ![GitHub stars](https://badgen.net/github/stars/nhathoang0110/vi-asr-bench) | Apache-2.0 | Reproducible Vietnamese ASR evaluation: 14 public test sets, one text normaliser, and the published transcripts of every open model and API it scores. |
 
 ### Vietnamese tools
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
 | [wyoming-vietnamese](https://github.com/luuquangvu/wyoming-vietnamese) | ![GitHub stars](https://badgen.net/github/stars/luuquangvu/wyoming-vietnamese) | MIT | Vietnamese STT and TTS for Home Assistant over the Wyoming protocol. |
+| [Bắp](https://github.com/vietanhdev/bap) | ![GitHub stars](https://badgen.net/github/stars/vietanhdev/bap) | MIT | Vietnamese voice assistant firmware for the SenseCAP Watcher (ESP32-S3) that talks straight to Gemini Live, with on-device tools and OTA updates. |
 
 ### Vietnamese commercial APIs
 
@@ -644,6 +694,7 @@ Measure what users feel: time to first audio, interruptions handled, tasks compl
 | [Using a transformer for end-of-turn detection (LiveKit)](https://blog.livekit.io/using-a-transformer-to-improve-end-of-turn-detection/) | – | – | The design behind LiveKit's turn-detector model. |
 | [Realtime API on ESP32 (OpenAI Cookbook)](https://developers.openai.com/cookbook/examples/voice_solutions/running_realtime_api_speech_on_esp32_arduino_edge_runtime_elatoai) | – | – | Walkthrough of a speech-to-speech agent on an ESP32. |
 | [voiceai notes](https://github.com/mahimairaja/voiceai) | ![GitHub stars](https://badgen.net/github/stars/mahimairaja/voiceai) | MIT | Notes and links for people building voice agents. |
+| [Voice agent architectures (OpenAI)](https://developers.openai.com/api/docs/guides/voice-agents) | – | – | When to use GPT-Live, the Realtime API or a chained STT → LLM → TTS pipeline. |
 
 ## Related lists
 

@@ -9,6 +9,8 @@ Thanks for helping keep this list useful. It is curated: we would rather list fe
 - Active projects. A new GitHub repository should have commits in the last 12 months and must not be archived. Older projects that are still common references (Whisper-era tools, early speech-to-speech models) can stay.
 - Vietnamese models and datasets are welcome even when small, because there are few of them.
 
+Projects by the maintainers of this list follow the same rules and say "From the maintainers of this list." at the end of their description. If you add your own project, say so in the pull request.
+
 We leave out: landing pages without docs or an API, wrappers that add little to the project they wrap, and anything that imitates a real person's voice without consent.
 
 ## Adding an entry

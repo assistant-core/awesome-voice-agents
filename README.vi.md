@@ -12,6 +12,7 @@ Mọi mục đều được kiểm tra trước khi đưa vào: repo GitHub còn
 
 - [Voice agent hoạt động thế nào](#voice-agent-hoạt-động-thế-nào)
 - [Bắt đầu từ đâu](#bắt-đầu-từ-đâu)
+- [So sánh nhà cung cấp](#so-sánh-nhà-cung-cấp)
 - [Các nhóm trong danh sách](#các-nhóm-trong-danh-sách)
 - [Giọng nói tiếng Việt](#giọng-nói-tiếng-việt)
   - [Nhận dạng giọng nói tiếng Việt](#nhận-dạng-giọng-nói-tiếng-việt)
@@ -67,8 +68,19 @@ Cách còn lại là **model speech-to-speech**: một model vừa nghe vừa n�
 | Số điện thoại cho agent | [Twilio Media Streams](https://www.twilio.com/docs/voice/media-streams), hoặc [jambonz](https://github.com/jambonz/jambonz-feature-server) nếu muốn tự host | [Telephony and transport](README.md#telephony-and-transport) |
 | Biết ai đang nói | [WeSpeaker](https://github.com/wenet-e2e/wespeaker) cho voiceprint, [pyannote.audio](https://github.com/pyannote/pyannote-audio) để tách người nói | [Speaker recognition](README.md#speaker-recognition-voiceprint) |
 | Loa, đồ chơi hay robot dùng ESP32 | [XiaoZhi ESP32](https://github.com/78/xiaozhi-esp32) với [xiaozhi-esp32-server](https://github.com/xinnan-tech/xiaozhi-esp32-server) | [Devices and IoT](README.md#devices-and-iot) |
-| Tiếng Việt | [PhoWhisper](https://huggingface.co/vinai/PhoWhisper-large) hoặc [VietASR](https://github.com/dangvansam/viet-asr) để nghe, [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) để nói | [Giọng nói tiếng Việt](#giọng-nói-tiếng-việt) |
+| Tiếng Việt | [PhoWhisper](https://huggingface.co/vinai/PhoWhisper-large) hoặc [VietASR](https://github.com/dangvansam/viet-asr) để nghe, [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) để nói; [Soniox](https://soniox.com/platform/vietnamese) nếu cần API streaming có sẵn cho cả hai | [Giọng nói tiếng Việt](#giọng-nói-tiếng-việt) |
 | Kiểm thử trước khi ra mắt | [τ²-bench](https://github.com/sierra-research/tau2-bench) để chấm nhiệm vụ, [voicetest](https://github.com/voicetestdev/voicetest) để giả lập cuộc gọi | [Evaluation and benchmarks](README.md#evaluation-and-benchmarks) |
+
+## So sánh nhà cung cấp
+
+Giá và kết quả benchmark thay đổi quá nhanh để ghi vào danh sách. Khi chọn, hãy xem trang giá của từng nhà cung cấp và các bảng xếp hạng bên dưới.
+
+- **So cùng một đơn vị.** STT tính theo giờ âm thanh hoặc giờ kết nối, TTS theo ký tự, token hoặc phút giọng đọc, speech-to-speech theo token âm thanh hoặc theo phút. Hãy quy về chi phí cho một phút hội thoại, tính cả các tính năng cộng thêm như tách người nói.
+- **Kiểm tra khả năng streaming.** Voice agent cần STT trả kết quả từng phần, và TTS stream được âm thanh, đọc được từ văn bản đang sinh dở.
+- **Model mã nguồn mở tự host** không mất phí theo phút: bạn trả tiền máy và công vận hành.
+- **Thử trên âm thanh của chính bạn,** từ đúng khu vực triển khai: độ trễ và độ chính xác phụ thuộc vào ngôn ngữ, giọng, tiếng ồn và mạng. Với tiếng Việt, hãy dựng một bộ test nhỏ từ cuộc gọi thật, có nhiều giọng vùng miền và một chút tiếng ồn.
+
+Các bảng xếp hạng để bắt đầu: [Coval benchmarks](https://github.com/coval-ai/benchmarks) (độ trễ và độ chính xác của các nhà cung cấp STT, TTS và speech-to-speech, cập nhật liên tục, phương pháp công khai), [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard) (tỉ lệ lỗi từ và tốc độ của model nhận dạng giọng nói mở) và [TTS Arena](https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2) (người nghe bình chọn mù).
 
 ## Các nhóm trong danh sách
 
@@ -95,6 +107,10 @@ Bảng đầy đủ của từng nhóm nằm ở bản tiếng Anh.
 
 Model, dữ liệu và dịch vụ cho voice agent tiếng Việt. Đọc kỹ model card trước khi dùng cho mục đích thương mại: nhiều model tiếng Việt tốt nhất chỉ cho phép dùng phi thương mại.
 
+**Model dạng dịch vụ có hỗ trợ tiếng Việt:** [Soniox](https://soniox.com/platform/vietnamese) cho STT và TTS streaming, [ElevenLabs](https://elevenlabs.io/) cho STT (Scribe) và TTS độ trễ thấp (Flash), và các API speech-to-speech [Gemini Live](https://aistudio.google.com/docs/live-api), [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime). Hãy thử trên chính bản ghi của bạn: độ chính xác thay đổi theo giọng vùng miền, tiếng ồn và từ vựng.
+
+**Model mở đa ngôn ngữ có ghi tiếng Việt trong model card:** STT [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR), [Cohere Transcribe](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026), [Nemotron ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), [Whisper](https://github.com/openai/whisper), [Moonshine](https://github.com/moonshine-ai/moonshine) và [sherpa-onnx](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-vi-2025-04-20) (Zipformer); TTS [OmniVoice](https://github.com/k2-fsa/OmniVoice), [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5), [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), [Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN) (giọng vi_VN) và [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) (giấy phép nghiên cứu); đưa giọng nói thẳng vào LLM: [Ultravox](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b). Có tên trong danh sách ngôn ngữ chưa chắc đã nói tốt tiếng Việt: hãy thử trước khi chọn.
+
 Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện được, hoặc giấy phép của weights nếu chặt hơn. "Not stated" là không ghi giấy phép, "Commercial" là dịch vụ trả phí.
 
 ### Nhận dạng giọng nói tiếng Việt
@@ -108,6 +124,11 @@ Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện đư
 | [ViStreamASR](https://github.com/nguyenvulebinh/ViStreamASR) | ![GitHub stars](https://badgen.net/github/stars/nguyenvulebinh/ViStreamASR) | Not stated | Nhận dạng tiếng Việt streaming theo thời gian thực. |
 | [wav2vec2 Vietnamese 250h](https://huggingface.co/nguyenvulebinh/wav2vec2-base-vietnamese-250h) | Hugging Face | CC-BY-NC-4.0 | wav2vec 2.0 fine-tune trên 250 giờ tiếng Việt. |
 | [QUAN-Transcribe](https://github.com/qnguyen3/QUAN-Transcribe) | ![GitHub stars](https://badgen.net/github/stars/qnguyen3/QUAN-Transcribe) | Not stated | ASR tiếng Việt tốc độ cao, dùng backbone EmbeddingGemma. |
+| [Parakeet CTC 0.6B Vietnamese](https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese) | Hugging Face | NVIDIA Open Model License | ASR tiếng Việt pha tiếng Anh của NVIDIA, train trên hơn 2.000 giờ, có dấu câu và viết hoa; được phép dùng thương mại. |
+| [VietNote ASR](https://github.com/kaisye/vietnote-asr) | ![GitHub stars](https://badgen.net/github/stars/kaisye/vietnote-asr) | Apache-2.0 | Zipformer streaming (78M) chạy trên một lõi CPU, nhận được từ tiếng Anh xen trong câu tiếng Việt, tự viết số, dấu câu và chữ hoa; chạy bằng sherpa-onnx. |
+| [ChunkFormer](https://github.com/khanld/chunkformer) | ![GitHub stars](https://badgen.net/github/stars/khanld/chunkformer) | CC-BY-4.0 (RNN-T weights) | Conformer chia đoạn cho bản ghi dài (ICASSP 2025), có model tiếng Việt CTC và RNN-T, chạy streaming và xuất ONNX. Weights CTC chỉ dùng phi thương mại. |
+| [MOSS-Transcribe-Diarize Vietnamese](https://huggingface.co/hynt/MOSS-Transcribe-Diarize-Vietnamese-6000h) | Hugging Face | CC-BY-NC-SA-4.0 | MOSS-Transcribe-Diarize fine-tune trên khoảng 6.000 giờ tiếng Việt: chép lời kèm nhãn người nói cho hội thoại nhiều người. |
+| [Sherpa Vietnamese ASR](https://github.com/welcomyou/sherpa-vietnamese-asr) | ![GitHub stars](https://badgen.net/github/stars/welcomyou/sherpa-vietnamese-asr) | Other | Ứng dụng chép lời tiếng Việt và tách người nói chạy offline trên CPU cho Windows, dạng app desktop hoặc web service nội bộ. |
 
 ### Tổng hợp giọng nói tiếng Việt
 
@@ -120,6 +141,10 @@ Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện đư
 | [viXTTS](https://huggingface.co/capleaf/viXTTS) | Hugging Face | CPML | XTTS-v2 fine-tune cho tiếng Việt. Kế thừa giấy phép CPML nên không dùng thương mại được. |
 | [IndexTTS-2 Vietnamese](https://huggingface.co/dinhthuan/index-tts-2-vietnamese) | Hugging Face | Apache-2.0 | IndexTTS-2 fine-tune cho tiếng Việt. |
 | [vietTTS](https://github.com/NTT123/vietTTS) | ![GitHub stars](https://badgen.net/github/stars/NTT123/vietTTS) | MIT | TTS tiếng Việt đời đầu (duration model + HiFi-GAN); hữu ích để tham khảo. |
+| [ZeroTTS](https://github.com/zeroweight-ai/ZeroTTS) | ![GitHub stars](https://badgen.net/github/stars/zeroweight-ai/ZeroTTS) | MIT | TTS tiếng Việt zero-shot (khoảng 200M tham số), clone giọng từ vài giây âm thanh, stream thời gian thực trên CPU qua ONNX Runtime. |
+| [OmniVoice Vietnamese](https://huggingface.co/splendor1811/omnivoice-vietnamese) | Hugging Face | Apache-2.0 | OmniVoice fine-tune trên 1.000 giờ tiếng Việt để clone giọng. |
+| [Kokoro Vietnamese](https://github.com/iamdinhthuan/Kokoro-Vietnamese) | ![GitHub stars](https://badgen.net/github/stars/iamdinhthuan/Kokoro-Vietnamese) | Apache-2.0 (weights) | Kokoro fine-tune cho tiếng Việt, có checkpoint PyTorch và ONNX cùng nhiều bộ giọng. |
+| [ZipVoice Vietnamese](https://huggingface.co/hynt/ZipVoice-Vietnamese-2500h) | Hugging Face | CC-BY-NC-SA-4.0 | ZipVoice (123M, flow matching) fine-tune trên 2.500 giờ tiếng Việt để clone giọng zero-shot. |
 
 ### Dữ liệu và benchmark tiếng Việt
 
@@ -137,12 +162,15 @@ Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện đư
 | [VoxVietnam](https://huggingface.co/datasets/hustep-lab/VoxVietnam-Dataset) | Hugging Face | CC-BY-NC-4.0 | Dữ liệu nhận dạng người nói đa thể loại: khoảng 187.000 câu của 1.406 người. |
 | [FLEURS](https://huggingface.co/datasets/google/fleurs) | Hugging Face | CC-BY-4.0 | Benchmark đa ngôn ngữ, có phần tiếng Việt (vi_vn). |
 | [Vietnamese ASR leaderboard](https://huggingface.co/datasets/VietAudio-team/Vietnamese-asr-leaderboard) | Hugging Face | Apache-2.0 | Kết quả của các hệ thống ASR mở và thương mại trên các bộ test tiếng Việt. |
+| [Dolly-Audio](https://huggingface.co/datasets/dolly-vn/dolly-audio-1000h-vietnamese) | Hugging Face | Not stated | Khoảng 1.000 giờ giọng nói tiếng Việt nhiều người đọc, dùng cho TTS. |
+| [vi-asr-bench](https://github.com/nhathoang0110/vi-asr-bench) | ![GitHub stars](https://badgen.net/github/stars/nhathoang0110/vi-asr-bench) | Apache-2.0 | Bộ đánh giá ASR tiếng Việt tái lập được: 14 bộ test công khai, một bộ chuẩn hoá văn bản chung, và công bố transcript của mọi model mở và API được chấm. |
 
 ### Công cụ tiếng Việt
 
 | Tên | Sao | Giấy phép | Mô tả |
 | :--- | :--- | :--- | :--- |
 | [wyoming-vietnamese](https://github.com/luuquangvu/wyoming-vietnamese) | ![GitHub stars](https://badgen.net/github/stars/luuquangvu/wyoming-vietnamese) | MIT | STT và TTS tiếng Việt cho Home Assistant qua giao thức Wyoming. |
+| [Bắp](https://github.com/vietanhdev/bap) | ![GitHub stars](https://badgen.net/github/stars/vietanhdev/bap) | MIT | Firmware trợ lý giọng nói tiếng Việt cho SenseCAP Watcher (ESP32-S3), nói chuyện thẳng với Gemini Live, có tool chạy trên thiết bị và cập nhật OTA. |
 
 ### Dịch vụ thương mại trong nước
 
