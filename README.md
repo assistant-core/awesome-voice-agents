@@ -2,7 +2,7 @@
 
 > Open-source frameworks, models, tools and guides for building AI agents you can talk to, from phone bots to ESP32 speakers, including Vietnamese.
 
-A voice agent listens, thinks and answers out loud quickly enough to feel like a conversation. Building one means more than an LLM: you need audio transport, voice activity detection, streaming speech recognition, turn detection, speech synthesis, interruption handling and a way to test it all. This list collects the open-source projects and services we found useful for each of those parts, with two areas other lists skip: **[Vietnamese speech](#vietnamese-voice)** and **[on-device and embedded agents](#on-device-and-embedded)**.
+A voice agent listens, thinks and answers out loud quickly enough to feel like a conversation. Building one means more than an LLM: you need audio transport, voice activity detection, streaming speech recognition, turn detection, speech synthesis, interruption handling and a way to test it all. This list collects the open-source projects and services we found useful for each of those parts, with areas other lists skip: **[Vietnamese speech](#vietnamese-voice)**, **[on-device and embedded agents](#on-device-and-embedded)** and **[speaker recognition (voiceprint)](#speaker-recognition-voiceprint)**.
 
 Every entry was checked before it went in: each GitHub repository exists under its current name and is not archived, and each Hugging Face model or dataset is live. A few projects without recent commits stay because they are still common references. Licences are mentioned when the model weights are more restrictive than the code. Maintained by [Assistant Core](https://github.com/assistant-core).
 
@@ -17,6 +17,11 @@ Every entry was checked before it went in: each GitHub repository exists under i
 - [Telephony and transport](#telephony-and-transport)
 - [Voice activity detection and audio cleanup](#voice-activity-detection-and-audio-cleanup)
 - [Turn detection](#turn-detection)
+- [Speaker recognition (voiceprint)](#speaker-recognition-voiceprint)
+  - [Speaker verification and voiceprints](#speaker-verification-and-voiceprints)
+  - [Speaker diarization](#speaker-diarization)
+  - [Spoofing detection and watermarking](#spoofing-detection-and-watermarking)
+  - [Speaker datasets](#speaker-datasets)
 - [Speech-to-text](#speech-to-text)
   - [Models and toolkits](#models-and-toolkits)
   - [Streaming servers](#streaming-servers)
@@ -72,6 +77,7 @@ flowchart LR
 - **[Turn detection](#turn-detection)** decides the user has finished. Waiting for a fixed silence feels slow or cuts people off; semantic and audio-based models do better.
 - **LLM** writes the reply and calls tools. Streaming its tokens into TTS sentence by sentence hides most of its latency.
 - **[TTS](#text-to-speech)** speaks the reply. Time to first audio matters more than total synthesis time.
+- **[Speaker recognition](#speaker-recognition-voiceprint)** (optional) tells who is talking, so the agent can personalise answers, ignore other voices or label speakers in a meeting.
 
 The alternative is a **[speech-to-speech model](#speech-to-speech-models)** that hears and speaks directly. It is faster and keeps tone of voice, but you get less control over exactly what is said, and fewer choices of model and voice.
 
@@ -186,6 +192,64 @@ Deciding when the user has finished speaking. A fixed silence timeout either cut
 | [TEN Turn Detection](https://github.com/TEN-framework/ten-turn-detection) | ![GitHub stars](https://badgen.net/github/stars/TEN-framework/ten-turn-detection) | LLM-based classifier that labels an utterance finished, unfinished or a request to wait. |
 | [DuplexJev](https://github.com/adventists-ai/duplexjev) | ![GitHub stars](https://badgen.net/github/stars/adventists-ai/duplexjev) | Large (27B) speech decision model for full-duplex agents, served with vLLM. Apache-2.0. |
 | [LiveKit docs: turn detection](https://docs.livekit.io/agents/logic/turns/turn-detector/) | – | How VAD, STT endpointing and the turn-detector model combine, with tuning advice. |
+
+## Speaker recognition (voiceprint)
+
+Telling who is speaking. Agents use it to greet a known user, answer only the device owner and ignore the TV, or label speakers in a meeting. A voiceprint should not be the only check before a sensitive action: the voice-cloning models in [Text-to-speech](#text-to-speech) can fool many of them, so pair it with spoofing detection or a second factor.
+
+### Speaker verification and voiceprints
+
+| Name | Stars | Description |
+| :--- | :--- | :--- |
+| [WeSpeaker](https://github.com/wenet-e2e/wespeaker) | ![GitHub stars](https://badgen.net/github/stars/wenet-e2e/wespeaker) | Toolkit for training and serving speaker embeddings (ResNet, ECAPA-TDNN, CAM++), with pretrained models; pyannote uses its embeddings. Apache-2.0. |
+| [3D-Speaker](https://github.com/modelscope/3D-Speaker) | ![GitHub stars](https://badgen.net/github/stars/modelscope/3D-Speaker) | Speaker verification, identification and diarization with CAM++ and ERes2Net models; strong on Chinese. Apache-2.0. |
+| [SpeechBrain ECAPA-TDNN](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) | Hugging Face | The most widely used open speaker-embedding model, trained on VoxCeleb. Apache-2.0. |
+| [NVIDIA TitaNet-Large](https://huggingface.co/nvidia/speakerverification_en_titanet_large) | Hugging Face | Speaker embedding model from NeMo for verification and diarization. CC-BY-4.0. |
+| [ReDimNet2](https://github.com/PalabraAI/redimnet2) | ![GitHub stars](https://badgen.net/github/stars/PalabraAI/redimnet2) | Speaker verification models scaled on many corpora, with pretrained weights. MIT. |
+| [ReDimNet](https://github.com/IDRnD/redimnet) | ![GitHub stars](https://badgen.net/github/stars/IDRnD/redimnet) | Compact, accurate speaker embedding models from ID R&D, in sizes down to about 1M parameters. MIT. |
+| [Alkove](https://github.com/alkove-ai/alkove) | ![GitHub stars](https://badgen.net/github/stars/alkove-ai/alkove) | On-device voiceprints, wake words, VAD and voice isolation for the browser, Python, Android and iOS. Code and weights Apache-2.0. |
+| [voiceprint-api](https://github.com/xinnan-tech/voiceprint-api) | ![GitHub stars](https://badgen.net/github/stars/xinnan-tech/voiceprint-api) | 3D-Speaker HTTP service that tells the XiaoZhi server which enrolled person is talking. |
+| [VoiceprintRecognition-Pytorch](https://github.com/yeyupiaoling/VoiceprintRecognition-Pytorch) | ![GitHub stars](https://badgen.net/github/stars/yeyupiaoling/VoiceprintRecognition-Pytorch) | Train and run ECAPA-TDNN, CAM++, ERes2Net and other voiceprint models, with enrollment and recognition scripts (docs in Chinese). Apache-2.0. |
+| [Picovoice Eagle](https://github.com/Picovoice/eagle) | ![GitHub stars](https://badgen.net/github/stars/Picovoice/eagle) | Commercial on-device speaker recognition engine, free for personal use. |
+| [Resemblyzer](https://github.com/resemble-ai/Resemblyzer) | ![GitHub stars](https://badgen.net/github/stars/resemble-ai/Resemblyzer) | Simple voice comparison with d-vectors. No longer developed; useful for quick experiments. |
+
+### Speaker diarization
+
+Who spoke when, for multi-party calls and meetings. Streaming models can label speakers live.
+
+| Name | Stars | Description |
+| :--- | :--- | :--- |
+| [pyannote.audio](https://github.com/pyannote/pyannote-audio) | ![GitHub stars](https://badgen.net/github/stars/pyannote/pyannote-audio) | The standard open diarization toolkit. Code MIT; the community-1 pipeline is CC-BY-4.0 behind a Hugging Face access form. |
+| [Nemotron 3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization) | Hugging Face | Streaming and offline diarization for up to eight speakers, with buffers down to 80 ms. OpenMDW-1.1. |
+| [Streaming Sortformer](https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2) | Hugging Face | NVIDIA's streaming diarization model for up to four speakers. CC-BY-4.0. |
+| [DiariZen](https://github.com/BUTSpeechFIT/DiariZen) | ![GitHub stars](https://badgen.net/github/stars/BUTSpeechFIT/DiariZen) | WavLM-based pipeline from Brno University of Technology, among the most accurate open systems. Code MIT; the pretrained weights are CC-BY-NC. |
+| [diart](https://github.com/juanmc2005/diart) | ![GitHub stars](https://badgen.net/github/stars/juanmc2005/diart) | Real-time streaming diarization built on pyannote models. |
+| [MOSS-Transcribe-Diarize](https://github.com/OpenMOSS/MOSS-Transcribe-Diarize) | ![GitHub stars](https://badgen.net/github/stars/OpenMOSS/MOSS-Transcribe-Diarize) | 0.9B model that transcribes long audio in 50+ languages with speaker labels and timestamps. Apache-2.0. |
+| [whisper-diarization](https://github.com/MahmoudAshraf97/whisper-diarization) | ![GitHub stars](https://badgen.net/github/stars/MahmoudAshraf97/whisper-diarization) | Offline Whisper transcription with speaker labels. |
+| [Picovoice Falcon](https://github.com/Picovoice/falcon) | ![GitHub stars](https://badgen.net/github/stars/Picovoice/falcon) | Commercial on-device speaker diarization. |
+| [pyannoteAI](https://www.pyannote.ai/) | – | Hosted diarization and voiceprint API from the pyannote authors. |
+
+### Spoofing detection and watermarking
+
+Detect synthetic or replayed voices, and mark your own agent's audio so it can be recognised later.
+
+| Name | Stars | Description |
+| :--- | :--- | :--- |
+| [DeepFense](https://github.com/Yaselley/deepfense-framework) | ![GitHub stars](https://badgen.net/github/stars/Yaselley/deepfense-framework) | Modular toolkit for audio deepfake detection, with 100+ recipes combining SSL front ends (wav2vec 2.0, WavLM, Whisper) and back ends such as AASIST. Apache-2.0. |
+| [AASIST](https://github.com/clovaai/aasist) | ![GitHub stars](https://badgen.net/github/stars/clovaai/aasist) | Widely used anti-spoofing baseline from the ASVspoof challenges. Not updated since 2023. |
+| [SSL anti-spoofing](https://github.com/TakHemlata/SSL_Anti-spoofing) | ![GitHub stars](https://badgen.net/github/stars/TakHemlata/SSL_Anti-spoofing) | wav2vec 2.0 XLS-R front end with AASIST, a strong reference detector. Not updated since 2023. |
+| [Speech DeepFake Arena](https://huggingface.co/spaces/Speech-Arena-2025/Speech-DF-Arena) | – | Leaderboard comparing deepfake detectors on many public test sets. |
+| [ASVspoof](https://www.asvspoof.org/) | – | Challenge series and datasets for spoofing-robust speaker verification. |
+| [AudioSeal](https://github.com/facebookresearch/audioseal) | ![GitHub stars](https://badgen.net/github/stars/facebookresearch/audioseal) | Watermarks generated speech and finds it again down to the segment, with a fast detector. MIT. |
+| [Perth](https://github.com/resemble-ai/Perth) | ![GitHub stars](https://badgen.net/github/stars/resemble-ai/Perth) | Neural audio watermarker that Chatterbox applies to its output. MIT. |
+| [audiowmark](https://github.com/swesterfeld/audiowmark) | ![GitHub stars](https://badgen.net/github/stars/swesterfeld/audiowmark) | Robust classic audio watermarking tool. GPL-3.0. |
+| [Pindrop](https://www.pindrop.com/) | – | Commercial voice authentication and deepfake detection for call centres. |
+
+### Speaker datasets
+
+| Name | Stars | Description |
+| :--- | :--- | :--- |
+| [VoxCeleb](https://www.robots.ox.ac.uk/~vgg/data/voxceleb/) | – | The standard benchmark for speaker recognition: over 7,000 celebrities from YouTube interviews. |
 
 ## Speech-to-text
 
@@ -394,6 +458,8 @@ Models, data and services for Vietnamese agents. Check each model card before co
 | [VietMed](https://huggingface.co/datasets/leduckhai/VietMed) | Hugging Face | Vietnamese medical speech recognition dataset. MIT. |
 | [ViMD](https://huggingface.co/datasets/nguyendv02/ViMD_Dataset) | Hugging Face | Multi-dialect Vietnamese speech covering all 63 provinces. CC-BY-NC-ND. |
 | [Common Voice (Vietnamese)](https://commonvoice.mozilla.org/vi) | – | Crowd-sourced Vietnamese recordings from Mozilla. CC0. |
+| [Vietnam-Celeb](https://github.com/thanhpv2102/Vietnam-Celeb.Interspeech) | ![GitHub stars](https://badgen.net/github/stars/thanhpv2102/Vietnam-Celeb.Interspeech) | Speaker recognition dataset: about 87,000 noisy, spontaneous utterances from 1,000 speakers across the three main dialects (Interspeech 2023). |
+| [VoxVietnam](https://huggingface.co/datasets/hustep-lab/VoxVietnam-Dataset) | Hugging Face | Multi-genre speaker recognition dataset: about 187,000 utterances from 1,406 speakers. CC-BY-NC-4.0. |
 | [FLEURS](https://huggingface.co/datasets/google/fleurs) | Hugging Face | Multilingual benchmark with a Vietnamese (vi_vn) split. CC-BY-4.0. |
 | [Vietnamese ASR leaderboard](https://huggingface.co/datasets/VietAudio-team/Vietnamese-asr-leaderboard) | Hugging Face | Results of open and commercial ASR systems on Vietnamese test sets. |
 
@@ -489,6 +555,7 @@ Measure what users feel: time to first audio, interruptions handled, tasks compl
 | :--- | :--- | :--- |
 | [speech-trident](https://github.com/ga642381/speech-trident) | ![GitHub stars](https://badgen.net/github/stars/ga642381/speech-trident) | Speech and audio LLMs, representation learning and codec models. |
 | [awesome-voice-conversion](https://github.com/JeffC0628/awesome-voice-conversion) | ![GitHub stars](https://badgen.net/github/stars/JeffC0628/awesome-voice-conversion) | Voice conversion projects and communities. |
+| [awesome-diarization](https://github.com/wq2012/awesome-diarization) | ![GitHub stars](https://badgen.net/github/stars/wq2012/awesome-diarization) | Speaker diarization papers, libraries and datasets. |
 | [awesome-ai-agents](https://github.com/e2b-dev/awesome-ai-agents) | ![GitHub stars](https://badgen.net/github/stars/e2b-dev/awesome-ai-agents) | AI agents in general. |
 | [whobot-ai/awesome-voice-agents](https://github.com/whobot-ai/awesome-voice-agents) | ![GitHub stars](https://badgen.net/github/stars/whobot-ai/awesome-voice-agents) | A broader voice agent list in English and Chinese, and the inspiration for this one. |
 
