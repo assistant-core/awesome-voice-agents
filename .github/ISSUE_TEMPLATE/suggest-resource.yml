@@ -1,0 +1,42 @@
+name: Suggest a resource
+description: Propose a project, model, dataset, service or guide for the list.
+title: "Add: "
+labels: [suggestion]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Repository, model card, dataset or docs page.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: Where it belongs, for example "Text-to-speech › Fast and streaming models".
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One or two plain sentences on what it does and why a voice agent builder would use it.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: Code licence, and the weights' licence if it is stricter.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: It is maintained (commits in the last 12 months) and not archived.
+          required: true
+        - label: It is not already in the list.
+          required: true
+        - label: I am affiliated with this project.

@@ -17,23 +17,31 @@ We leave out: landing pages without docs or an API, wrappers that add little to 
 2. Add a row in the same format as its neighbours:
 
    ```markdown
-   | [Name](https://github.com/owner/repo) | ![GitHub stars](https://badgen.net/github/stars/owner/repo) | What it does, in one or two plain sentences. Licence if the weights are non-commercial. |
+   | [Name](https://github.com/owner/repo) | ![GitHub stars](https://badgen.net/github/stars/owner/repo) | Apache-2.0 | What it does, in one or two plain sentences. |
    ```
 
-   - For a repository, use its current `owner/repo` (GitHub redirects renamed repositories, but the badge doesn't).
-   - For a Hugging Face model or dataset, put `Hugging Face` in the Stars column; for any other link, put `–`.
+   - **Name:** for a repository, use its current `owner/repo` (GitHub redirects renamed repositories, but the badge doesn't).
+   - **Stars:** the badge for a GitHub repository, `Hugging Face` for a Hugging Face model or dataset, `–` for anything else.
+   - **License:** the licence GitHub or the model card shows. When the weights are stricter than the code, show the weights' licence, for example `CC-BY-NC (weights)`. Use `Other` for a custom licence, `Commercial` for a paid service and `–` for docs and articles.
+   - **Description:** ends with a period.
 3. Write the description yourself. Say what it is and why an agent builder would care; skip "state-of-the-art", "blazing fast" and emoji.
-4. Mention the licence when the weights are more restrictive than the code (for example CC-BY-NC or a custom model licence).
+4. If the licence needs explaining (code and weights differ, non-commercial terms), add one short sentence to the description.
 5. Add new rows at the end of the table unless the section is ordered by another rule.
 
 ## Pull requests
 
 - One topic per pull request, with a line on why each entry belongs here.
-- The link check in CI must pass. Run it locally with [lychee](https://github.com/lycheeverse/lychee):
+- CI must pass. Run the same checks locally:
+
+  ```bash
+  python3 scripts/check_readme.py
+  ```
 
   ```bash
   lychee --config lychee.toml README.md
   ```
+
+  The first checks the table format, duplicates and the table of contents; add `--github` to also check that every repository still exists and is not archived. The second checks every link with [lychee](https://github.com/lycheeverse/lychee).
 
 - Removing a dead or archived project is as welcome as adding a new one.
 
