@@ -1,0 +1,6 @@
+{
+  // Tables have long rows and the list keeps one row per line.
+  "MD013": false,
+  // Inline HTML is only used for the mermaid <br/> labels.
+  "MD033": false
+}

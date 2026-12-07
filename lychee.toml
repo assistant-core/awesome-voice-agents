@@ -1,0 +1,24 @@
+# Link check for README.md: https://github.com/lycheeverse/lychee
+
+# Fail on broken #anchors in the table of contents too.
+include_fragments = "full"
+
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 8
+
+# Sites that block automated clients count as working.
+accept = ["200..=299", "403", "429"]
+
+user_agent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
+
+exclude = [
+  # Star badges: images, rate-limited, not content.
+  '^https://badgen\.net/',
+  '^https://awesome\.re/badge',
+  '^https://licensebuttons\.net/',
+  # Rejects or times out on automated clients; checked by hand.
+  '^https://vapi\.ai',
+  '^https://www\.twilio\.com/',
+]
