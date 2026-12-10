@@ -90,7 +90,7 @@ Bảng đầy đủ của từng nhóm nằm ở bản tiếng Anh.
 | :--- | :--- |
 | [Frameworks](README.md#frameworks) | Framework để xây agent (Pipecat, LiveKit Agents, TEN, OpenAI Agents SDK…), nền tảng tự host thay cho Vapi/Retell, SDK phía client, ví dụ mẫu. |
 | [Telephony and transport](README.md#telephony-and-transport) | Đưa âm thanh tới agent: máy chủ WebRTC, SIP, Asterisk, Twilio Media Streams. |
-| [Voice activity detection](README.md#voice-activity-detection-and-audio-cleanup) | VAD, lọc nhiễu, tách giọng người gọi khỏi tiếng nền. |
+| [Voice activity detection](README.md#voice-activity-detection-and-audio-cleanup) | VAD, lọc nhiễu và tách giọng (voice isolation): giữ giọng người nói chính, bỏ tiếng ồn và giọng người khác xung quanh. |
 | [Turn detection](README.md#turn-detection) | Model đoán người dùng đã nói xong chưa, thay cho việc chờ im lặng cố định. |
 | [Speaker recognition](README.md#speaker-recognition-voiceprint) | Voiceprint, tách người nói (diarization), phát hiện giọng giả và watermark. |
 | [Speech-to-text](README.md#speech-to-text) | Model ASR, server streaming, runtime chạy trên thiết bị. |

@@ -20,6 +20,8 @@ Every entry was checked before it went in: each GitHub repository exists under i
   - [Starters and examples](#starters-and-examples)
 - [Telephony and transport](#telephony-and-transport)
 - [Voice activity detection and audio cleanup](#voice-activity-detection-and-audio-cleanup)
+  - [Voice activity detection](#voice-activity-detection)
+  - [Noise suppression and voice isolation](#noise-suppression-and-voice-isolation)
 - [Turn detection](#turn-detection)
 - [Speaker recognition (voiceprint)](#speaker-recognition-voiceprint)
   - [Speaker verification and voiceprints](#speaker-verification-and-voiceprints)
@@ -212,6 +214,10 @@ How audio gets to the agent: WebRTC for browsers and apps, SIP for the phone net
 
 ## Voice activity detection and audio cleanup
 
+Deciding when someone is speaking, and cleaning the audio before STT hears it.
+
+### Voice activity detection
+
 Voice activity detection (VAD) tells speech from silence and noise. It gates STT, starts barge-in, and feeds turn detection.
 
 | Name | Stars | License | Description |
@@ -221,10 +227,23 @@ Voice activity detection (VAD) tells speech from silence and noise. It gates STT
 | [vad-web](https://github.com/ricky0123/vad) | ![GitHub stars](https://badgen.net/github/stars/ricky0123/vad) | Other | Silero VAD in the browser and React Native via ONNX Runtime Web. |
 | [py-webrtcvad](https://github.com/wiseman/py-webrtcvad) | ![GitHub stars](https://badgen.net/github/stars/wiseman/py-webrtcvad) | Other | Python bindings for the classic WebRTC VAD. Fast but easily fooled by noise; unmaintained. |
 | [SAA SDK](https://github.com/attenlabs/saa-sdk) | ![GitHub stars](https://badgen.net/github/stars/attenlabs/saa-sdk) | Apache-2.0 | Detects whether speech is addressed to the device, so side conversations and the agent's own echo don't trigger it. Runs before STT. |
+
+### Noise suppression and voice isolation
+
+Noise suppression removes sounds that are not speech: traffic, fans, keyboards. Voice isolation also removes other people talking, such as a TV, a call centre floor or a crowded room, and keeps only the main speaker. For an agent the second matters as much as the first: background voices get transcribed and set off false barge-in. Run it before VAD and STT, check that it streams in small frames, and test it on your own audio: a model trained on 48 kHz speech may help less on 8 kHz phone calls, and aggressive cleaning can make some speech-to-text models less accurate.
+
+| Name | Stars | License | Description |
+| :--- | :--- | :--- | :--- |
 | [VoxLock](https://github.com/arbazsiddiqui/voxlock) | ![GitHub stars](https://badgen.net/github/stars/arbazsiddiqui/voxlock) | Apache-2.0 | Isolates the caller's voice and removes other voices before STT. |
 | [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | ![GitHub stars](https://badgen.net/github/stars/Rikorose/DeepFilterNet) | Other | Real-time speech enhancement and noise suppression for full-band audio. |
 | [RNNoise](https://github.com/xiph/rnnoise) | ![GitHub stars](https://badgen.net/github/stars/xiph/rnnoise) | BSD-3-Clause | Tiny recurrent noise suppressor from Xiph; runs anywhere. |
+| [HarmoChrono](https://github.com/vovanphuc/HarmoChrono) | ![GitHub stars](https://badgen.net/github/stars/vovanphuc/HarmoChrono) | CC-BY-NC-SA (weights) | Streaming 48 kHz voice isolator that removes background talkers, reverb and noise in 10 ms frames. Pure ONNX on CPU, GPU or in the browser (WebGPU/WASM), with Pipecat, LiveKit and AudioWorklet integrations. Code Apache-2.0, weights non-commercial. |
+| [Inworld Voice Isolator](https://github.com/inworld-ai/voice-isolator) | ![GitHub stars](https://badgen.net/github/stars/inworld-ai/voice-isolator) | Apache-2.0 | 48 kHz voice isolation in two PyTorch checkpoints: an offline model for recordings and a causal realtime model with 20 ms of look-ahead for live audio. Code and weights Apache-2.0. |
+| [GTCRN](https://github.com/Xiaobin-Rong/gtcrn) | ![GitHub stars](https://badgen.net/github/stars/Xiaobin-Rong/gtcrn) | MIT | Ultra-light 16 kHz speech enhancement model (about 50k parameters) with a streaming version; built into sherpa-onnx. |
+| [FastEnhancer](https://github.com/aask1357/fastenhancer) | ![GitHub stars](https://badgen.net/github/stars/aask1357/fastenhancer) | MIT | Streaming speech enhancement network tuned for speed on a single CPU thread, with ONNX models for streaming inference. |
 | [Krisp](https://krisp.ai/) | – | Commercial | Commercial noise and background-voice cancellation, with a server SDK for voice agents. |
+| [ai-coustics](https://docs.ai-coustics.com/) | – | Commercial | On-device speech enhancement SDK tuned to improve STT for voice agents, with voice-focus models that also suppress background speakers. Available as a Pipecat filter and in LiveKit. |
+| [LiveKit docs: noise cancellation](https://docs.livekit.io/transport/media/noise-cancellation/) | – | – | Explains noise suppression versus voice isolation and when to apply each in a voice agent. |
 
 ## Turn detection
 
