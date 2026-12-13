@@ -661,6 +661,7 @@ Talk to Claude Code, Codex and other coding agents, and hear them answer.
 | [mcp-server-whisper](https://github.com/arcaputo3/mcp-server-whisper) | ![GitHub stars](https://badgen.net/github/stars/arcaputo3/mcp-server-whisper) | MIT | MCP server for transcribing audio with OpenAI. |
 | [Handy](https://github.com/cjpais/Handy) | ![GitHub stars](https://badgen.net/github/stars/cjpais/Handy) | MIT | Offline, open-source push-to-talk dictation app for desktop, built on Whisper and Parakeet. |
 | [Voicebox](https://github.com/jamiepine/voicebox) | ![GitHub stars](https://badgen.net/github/stars/jamiepine/voicebox) | MIT | Open-source voice studio for cloning voices, dictation and speech generation. |
+| [/call-me](https://github.com/radres/call-me) | ![GitHub stars](https://badgen.net/github/stars/radres/call-me) | MIT | Plugin and skill that let a coding agent ring or text your own iPhone or Android phone when it needs a decision, read its words aloud and return your spoken answer as text. The plugin is MIT; the hosted service and phone app are a paid subscription with a free trial. |
 
 ## Commercial speech APIs
 
