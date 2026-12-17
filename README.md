@@ -181,7 +181,7 @@ Common starting points for each need, not a ranking. Each name links to its entr
 | A phone number | [Twilio Media Streams](https://www.twilio.com/docs/voice/media-streams) or [jambonz](https://github.com/jambonz/jambonz-feature-server) to self-host | [Telephony and transport](#telephony-and-transport) |
 | Knowing who is speaking | [WeSpeaker](https://github.com/wenet-e2e/wespeaker) for voiceprints, [pyannote.audio](https://github.com/pyannote/pyannote-audio) for diarization | [Speaker recognition](#speaker-recognition-voiceprint) |
 | An ESP32 speaker, toy or robot | [XiaoZhi ESP32](https://github.com/78/xiaozhi-esp32) with [xiaozhi-esp32-server](https://github.com/xinnan-tech/xiaozhi-esp32-server) | [Devices and IoT](#devices-and-iot) |
-| Vietnamese | [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) or [VietASR](https://github.com/dangvansam/viet-asr) to listen, [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) to speak; [Soniox](https://soniox.com/platform/vietnamese) as a hosted streaming API for both | [Vietnamese voice](#vietnamese-voice) |
+| Vietnamese | [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) on a GPU or [Moonshine](https://github.com/moonshine-ai/moonshine) Tiny Streaming on a CPU to listen, [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) to speak; [Soniox](https://soniox.com/platform/vietnamese) as a hosted streaming API for both | [Vietnamese voice](#vietnamese-voice) |
 | Tests before launch | [τ²-bench](https://github.com/sierra-research/tau2-bench) for tasks, [voicetest](https://github.com/voicetestdev/voicetest) for simulated calls | [Evaluation and benchmarks](#evaluation-and-benchmarks) |
 
 > [!TIP]
@@ -403,6 +403,9 @@ Detect synthetic or replayed voices, and mark your own agent's audio so it can b
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
 | [VoxCeleb](https://www.robots.ox.ac.uk/~vgg/data/voxceleb/) | – | – | The standard benchmark for speaker recognition: over 7,000 celebrities from YouTube interviews. |
+| [CN-Celeb](https://www.openslr.org/82/) | – | CC-BY-SA-4.0 | Chinese speaker recognition corpus from Tsinghua University, recorded across many genres such as interviews, singing and vlogs; harder than VoxCeleb. |
+
+Vietnamese speaker datasets (Vietnam-Celeb, VoxVietnam) are under [Vietnamese datasets and benchmarks](#vietnamese-datasets-and-benchmarks).
 
 <div align="right"><a href="#contents">↑ Back to contents</a></div>
 
@@ -454,7 +457,7 @@ For a Vietnamese agent, three models stream natively, list Vietnamese and allow 
 | [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | Hugging Face | CC-BY-4.0 | Fast, accurate ASR for 25 European languages, with timestamps. |
 | [NVIDIA NeMo](https://github.com/NVIDIA-NeMo/Speech) | ![GitHub stars](https://badgen.net/github/stars/NVIDIA-NeMo/Speech) | Apache-2.0 | Toolkit behind the Parakeet and Canary ASR models, with training and streaming inference. |
 | [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) | ![GitHub stars](https://badgen.net/github/stars/QwenLM/Qwen3-ASR) | Apache-2.0 | Multilingual ASR models from the Qwen team: 30 languages including Vietnamese, plus 22 Chinese dialects. Streams only on the vLLM backend. |
-| [Kyutai STT](https://github.com/kyutai-labs/delayed-streams-modeling) | ![GitHub stars](https://badgen.net/github/stars/kyutai-labs/delayed-streams-modeling) | Apache-2.0 | Streaming STT (and TTS) built for realtime use, with semantic VAD. |
+| [Kyutai STT](https://github.com/kyutai-labs/delayed-streams-modeling) | ![GitHub stars](https://badgen.net/github/stars/kyutai-labs/delayed-streams-modeling) | CC-BY-4.0 (weights) | Streaming STT (and TTS) built for realtime use, with semantic VAD. Code Apache-2.0 or MIT; the STT weights are CC-BY-4.0, so commercial use needs attribution. |
 | [Moonshine](https://github.com/moonshine-ai/moonshine) | ![GitHub stars](https://badgen.net/github/stars/moonshine-ai/moonshine) | MIT | Very fast ASR for edge devices; compute scales with audio length instead of a fixed 30 s window. Streaming models, including Vietnamese Tiny, are MIT; the legacy non-streaming models for languages other than English stay under the non-commercial Moonshine Community License. |
 | [SenseVoice](https://github.com/QwenAudio/SenseVoice) | ![GitHub stars](https://badgen.net/github/stars/QwenAudio/SenseVoice) | MIT | Fast multilingual ASR with emotion and audio-event tags; strong on Chinese, Japanese and Korean. |
 | [FunASR](https://github.com/modelscope/FunASR) | ![GitHub stars](https://badgen.net/github/stars/modelscope/FunASR) | MIT | Industrial ASR toolkit with streaming Paraformer, VAD and punctuation models. |
@@ -526,11 +529,10 @@ For a Vietnamese agent the shortlist is short: VieNeu-TTS v3 Turbo is the only m
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
-| [Kokoro](https://github.com/hexgrad/kokoro) | ![GitHub stars](https://badgen.net/github/stars/hexgrad/kokoro) | Apache-2.0 | 82M-parameter TTS with quality far above its size, and 54 preset voices in 8 languages. |
-| [Chatterbox](https://github.com/resemble-ai/chatterbox) | ![GitHub stars](https://badgen.net/github/stars/resemble-ai/chatterbox) | MIT | Expressive TTS with zero-shot voice cloning and emotion control, including the low-latency Turbo. Retired in August 2026: still available, no longer maintained. Every output carries a PerTh watermark. |
-| [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | ![GitHub stars](https://badgen.net/github/stars/QwenLM/Qwen3-TTS) | Apache-2.0 | Multilingual streaming TTS with voice cloning and voice design. |
+| [Kokoro](https://github.com/hexgrad/kokoro) | ![GitHub stars](https://badgen.net/github/stars/hexgrad/kokoro) | Apache-2.0 | 82M-parameter TTS with quality far above its size, and 54 preset voices in 8 languages. Fast enough to synthesise sentence by sentence; it does not stream within a sentence. |
+| [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | ![GitHub stars](https://badgen.net/github/stars/QwenLM/Qwen3-TTS) | Apache-2.0 | Multilingual TTS with voice cloning from 3 s and voice design. Low-latency streaming is claimed, but the open-source package does not yet stream input or output; [faster-qwen3-tts](#serving) adds streaming. |
 | [CosyVoice](https://github.com/QwenAudio/CosyVoice) | ![GitHub stars](https://badgen.net/github/stars/QwenAudio/CosyVoice) | Apache-2.0 | Multilingual streaming TTS with low first-packet latency. |
-| [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) | ![GitHub stars](https://badgen.net/github/stars/kyutai-labs/pocket-tts) | MIT | Small TTS from Kyutai that runs in real time on CPU. |
+| [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) | ![GitHub stars](https://badgen.net/github/stars/kyutai-labs/pocket-tts) | CC-BY-4.0 (weights) | Small TTS from Kyutai that runs in real time on CPU. Code MIT; the weights are CC-BY-4.0 behind a Hugging Face access form, and some bundled voices are non-commercial. |
 | [KittenTTS](https://github.com/KittenML/KittenTTS) | ![GitHub stars](https://badgen.net/github/stars/KittenML/KittenTTS) | Apache-2.0 | Tiny TTS (and now ASR) models for CPU and edge devices. The small models are Apache-2.0; the 1.7B Kitten TTS 2 is under a community licence that ends once annual revenue or total funding passes USD 1 million. |
 | [NeuTTS](https://github.com/neuphonic/neutts) | ![GitHub stars](https://badgen.net/github/stars/neuphonic/neutts) | Other | On-device TTS with instant voice cloning; GGUF builds run on phones. |
 | [Vui](https://github.com/fluxions-ai/vui) | ![GitHub stars](https://badgen.net/github/stars/fluxions-ai/vui) | Apache-2.0 | Small conversational TTS trained on real conversations; streams on CPU and ships with a reference voice assistant. |
@@ -555,6 +557,7 @@ For a Vietnamese agent the shortlist is short: VieNeu-TTS v3 Turbo is the only m
 | [Zonos](https://github.com/Zyphra/Zonos) | ![GitHub stars](https://badgen.net/github/stars/Zyphra/Zonos) | Apache-2.0 | Expressive TTS trained on 200k hours, with emotion and rate control. |
 | [ChatTTS](https://github.com/2noise/ChatTTS) | ![GitHub stars](https://badgen.net/github/stars/2noise/ChatTTS) | CC-BY-NC (weights) | Conversational TTS for Chinese and English. Code AGPL-3.0, weights non-commercial. |
 | [Coqui TTS (Idiap fork)](https://github.com/idiap/coqui-ai-TTS) | ![GitHub stars](https://badgen.net/github/stars/idiap/coqui-ai-TTS) | CPML (XTTS weights) | Maintained fork of Coqui TTS, home of XTTS-v2. XTTS weights use the non-commercial CPML. |
+| [Chatterbox](https://github.com/resemble-ai/chatterbox) | ![GitHub stars](https://badgen.net/github/stars/resemble-ai/chatterbox) | MIT | Expressive TTS with zero-shot voice cloning and emotion control, including the faster Turbo; no streaming claim. Retired in August 2026: still available, no longer maintained. Every output carries a PerTh watermark. |
 
 ### Serving
 
