@@ -37,6 +37,7 @@ Every entry was checked before it went in: each GitHub repository exists under i
   - [Expressive and voice-cloning models](#expressive-and-voice-cloning-models)
   - [Serving](#serving)
 - [Speech-to-speech models](#speech-to-speech-models)
+  - [Choosing an open model](#choosing-an-open-model)
   - [Full-duplex and speech-to-speech](#full-duplex-and-speech-to-speech)
   - [Commercial realtime APIs](#commercial-realtime-apis)
 - [Wake word](#wake-word)
@@ -255,6 +256,7 @@ Deciding when the user has finished speaking. A fixed silence timeout either cut
 | [LiveKit turn detector](https://huggingface.co/livekit/turn-detector) | Hugging Face | LiveKit Model License | Text-based end-of-utterance model used by LiveKit Agents; open weights under the LiveKit Model License. |
 | [TEN Turn Detection](https://github.com/TEN-framework/ten-turn-detection) | ![GitHub stars](https://badgen.net/github/stars/TEN-framework/ten-turn-detection) | Other | LLM-based classifier that labels an utterance finished, unfinished or a request to wait. |
 | [DuplexJev](https://github.com/adventists-ai/duplexjev) | ![GitHub stars](https://badgen.net/github/stars/adventists-ai/duplexjev) | Apache-2.0 | Large (27B) speech decision model for full-duplex agents, served with vLLM. |
+| [Fish Audio Realtime1-Mini ATD](https://huggingface.co/fishaudio/realtime1-mini-atd) | Hugging Face | Other | Audio turn detector that decides every 320 ms whether the user ended a turn, interrupted, or only said "uh-huh", given whether the agent is speaking. 4.9B parameters, about 9.3 GiB of GPU memory; 10 languages, not Vietnamese. Fish Audio Community License: commercial use is free only below USD 500,000 annual revenue, and offering it to others as an inference API is not licensed. |
 | [LiveKit docs: turn detection](https://docs.livekit.io/agents/logic/turns/turn-detector/) | – | – | How VAD, STT endpointing and the turn-detector model combine, with tuning advice. |
 
 ## Speaker recognition (voiceprint)
@@ -409,37 +411,68 @@ For agents, look at time to first audio, streaming input (start speaking before 
 
 One model listens and speaks directly, without a separate STT → LLM → TTS chain. That cuts latency and keeps tone of voice, at the cost of less control over what the agent says.
 
-**Live or realtime?** The names are vendor branding, not architecture: Gemini *Live* works like OpenAI *Realtime*, and Azure Voice *Live* is something else again. What matters is who decides when to speak, where reasoning and tools run, and what tells you a reply is finished:
+**Live or realtime?** The names are vendor branding, not architecture: Gemini *Live* (`gemini-live-1`) works like OpenAI *Realtime*, Gemini Live Duplex (`gemini-live-duplex-1`, beta) listens while it speaks, and Azure Voice *Live* is something else again. What matters is who decides when to speak, where reasoning and tools run, and what tells you a reply is finished:
 
 | Shape | Examples | Turns | Reasoning and tools | End of a reply |
 | :--- | :--- | :--- | :--- | :--- |
-| Turn-based speech-to-speech | OpenAI Realtime API, Gemini Live API, xAI Grok Voice | The provider's VAD ends the user's turn; push-to-talk clients can commit audio or mark activity themselves | Inside the same voice model | A per-response event (`response.done`, `turn_complete`) |
+| Turn-based speech-to-speech | OpenAI Realtime API, Gemini Live API (`gemini-live-1`), xAI Grok Voice | The provider's VAD ends the user's turn; push-to-talk clients can commit audio or mark activity themselves | Inside the same voice model | A per-response event (`response.done`, `turn_complete`) |
 | Full duplex with delegation | OpenAI GPT-Live | The model listens while it speaks and decides when to talk; stream audio continuously and never commit | A separate backend: a Responses model with tools, or your own agent | No per-reply audio event: track playback on the client |
 | Managed voice layer | Azure Voice Live | Server-side turn detection, noise suppression and echo cancellation | A realtime model, or a text model wrapped in Azure speech-to-text and text-to-speech | Realtime-style events, mostly compatible with the Azure OpenAI Realtime API |
 
 A turn-based session is the simplest: speech, reasoning and tool calls happen in one place. Delegation fits when tools, permissions and state already live in a backend you run, and you want a voice that can overlap with the user in front of it. Interrupting the voice does not cancel delegated work, so ask for confirmation before tools that change anything. Moving between them is a migration, not a model swap: the events, tool flow and completion signals differ (see OpenAI's [migration guide](https://developers.openai.com/api/docs/guides/live-migration)).
 
+**What "speech-to-speech" can mean.** Model cards use the term for different designs, and the difference decides what else you still have to build:
+
+- **Speaks itself.** One model takes audio in and produces audio out (Moshi, PersonaPlex, Sophon-Realtime). The voices are the ones the model supports.
+- **Hears directly, answers in text.** The model replaces speech-to-text but not text-to-speech (Ultravox, Fish Audio Realtime1-Mini). You keep your own TTS and its voices. AmphionLive sits in between: its listening model writes text, and a separate Talker model it ships speaks it.
+- **Full duplex or turn-based.** A full-duplex model listens while it speaks and decides itself when to talk and when to stop. A turn-based one still needs [VAD](#voice-activity-detection-and-audio-cleanup) and [turn detection](#turn-detection) around it, as a cascade does. Fish Audio ships its turn detector as a separate model.
+
+### Choosing an open model
+
+Checked against each project's README, model card and licence on 2026-12-17. "Not listed" means the card does not name the language, not that the model fails at it, and a listed language can still be weak: test on your own recordings. Memory needs are in the entries below where the project states them.
+
+| Model | Speaks itself | Turns | Size | Tools | Vietnamese | Weights for commercial use |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Sophon-Realtime v2 | Yes | Full duplex | 29B | Yes | One of 14 languages | Yes (Apache-2.0) |
+| AmphionLive 1.0 | Through its separate 2.2B Talker | Full duplex | 0.6B to 9B | Yes | Not listed | Yes (Apache-2.0) |
+| MiniCPM-o 4.5 | Yes | Full or half duplex | 9B | Not stated | Not listed (speech in English and Chinese) | Yes (Apache-2.0) |
+| Moshi | Yes | Full duplex | 7B | No | Not listed (English) | Yes, with attribution (CC-BY 4.0) |
+| MoshiRAG | Yes | Full duplex | 7.7B plus a retrieval LLM | Retrieval only | Not listed (English) | Yes, with attribution (CC-BY 4.0) |
+| PersonaPlex | Yes | Full duplex | 8B | Not stated | Not listed (English) | Yes (NVIDIA Open Model License) |
+| FLM-Audio | Yes | Full duplex | 8B | Not stated | Not listed (Chinese and English) | No: research use, ask the authors |
+| Fish Audio Realtime1-Mini | No: text out, add a TTS | Full duplex with its separate turn detector | 35B MoE, 3B active | Yes | Not listed; the turn detector covers 10 languages, not Vietnamese | Commercial use free only below USD 500,000 revenue a year; not licensed as an inference API for others |
+| Qwen3-Omni | Instruct checkpoint only | Turn-based | 30B MoE, 3B active | Yes | Hears it, does not speak it | Yes (Apache-2.0) |
+| Step-Audio 2 mini | Yes | Turn-based | 8B | Yes | Not listed (English and Chinese) | Yes (Apache-2.0) |
+| Ultravox | No: text out, add a TTS | Turn-based | Adapter on a separate LLM, 8B and up | Not stated | Hears it (listed on the card) | Adapter MIT; the base LLM keeps its own licence |
+| Kimi-Audio | Yes | Turn-based | About 10B | Not stated | Not listed (English and Chinese) | Yes (MIT on the card; Qwen-derived parts Apache-2.0) |
+| GLM-4-Voice | Yes | Turn-based | 9B | Not stated | Not listed (Chinese and English) | After registering with Zhipu |
+| Mini-Omni2 | Yes | Turn-based | 0.5B backbone | Not stated | Not listed (English) | Yes (MIT) |
+
 ### Full-duplex and speech-to-speech
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
-| [Moshi](https://github.com/kyutai-labs/moshi) | ![GitHub stars](https://badgen.net/github/stars/kyutai-labs/moshi) | Apache-2.0, CC-BY (weights) | Full-duplex speech-text model from Kyutai: listens and speaks at the same time, with about 200 ms latency. |
-| [MoshiRAG](https://github.com/kyutai-labs/moshi-rag) | ![GitHub stars](https://badgen.net/github/stars/kyutai-labs/moshi-rag) | Apache-2.0 | Moshi with asynchronous knowledge retrieval to improve factuality. |
-| [PersonaPlex](https://github.com/NVIDIA/personaplex) | ![GitHub stars](https://badgen.net/github/stars/NVIDIA/personaplex) | NVIDIA Open Model (weights) | NVIDIA's full-duplex speech-to-speech model with controllable voice and role. Weights under the NVIDIA Open Model License. |
-| [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) | ![GitHub stars](https://badgen.net/github/stars/QwenLM/Qwen3-Omni) | Apache-2.0 | End-to-end omni-modal model (text, audio, image, video) with streaming speech output. |
-| [MiniCPM-o](https://github.com/OpenBMB/MiniCPM-V) | ![GitHub stars](https://badgen.net/github/stars/OpenBMB/MiniCPM-V) | Apache-2.0 | 8B omni model for vision and speech with live streaming; small enough for local devices. |
-| [Step-Audio 2](https://github.com/stepfun-ai/Step-Audio2) | ![GitHub stars](https://badgen.net/github/stars/stepfun-ai/Step-Audio2) | Apache-2.0 | End-to-end speech-to-speech model from StepFun with paralinguistic understanding and tool calling. |
-| [Ultravox](https://github.com/fixie-ai/ultravox) | ![GitHub stars](https://badgen.net/github/stars/fixie-ai/ultravox) | MIT | Multimodal LLM that takes speech directly, without a separate STT step; open weights on Llama and Gemma. |
-| [Kimi-Audio](https://github.com/MoonshotAI/Kimi-Audio) | ![GitHub stars](https://badgen.net/github/stars/MoonshotAI/Kimi-Audio) | Not stated | 7B audio foundation model for ASR, audio understanding and voice chat. |
-| [GLM-4-Voice](https://github.com/zai-org/GLM-4-Voice) | ![GitHub stars](https://badgen.net/github/stars/zai-org/GLM-4-Voice) | Apache-2.0 | End-to-end Chinese-English voice chat model from Zhipu. |
-| [Mini-Omni2](https://github.com/gpt-omni/mini-omni2) | ![GitHub stars](https://badgen.net/github/stars/gpt-omni/mini-omni2) | MIT | Small open model with vision, speech and duplex interaction. |
+| [Moshi](https://github.com/kyutai-labs/moshi) | ![GitHub stars](https://badgen.net/github/stars/kyutai-labs/moshi) | Apache-2.0, CC-BY (weights) | Full-duplex speech-text model from Kyutai: listens and speaks at the same time, with about 200 ms latency. English only; the PyTorch version needs a 24 GB GPU, and there are MLX and Rust versions. |
+| [MoshiRAG](https://github.com/kyutai-labs/moshi-rag) | ![GitHub stars](https://badgen.net/github/stars/kyutai-labs/moshi-rag) | Apache-2.0, CC-BY (weights) | Moshi that looks things up while it talks: a separate text LLM answers retrieval requests in the background. English, one female voice. |
+| [PersonaPlex](https://github.com/NVIDIA/personaplex) | ![GitHub stars](https://badgen.net/github/stars/NVIDIA/personaplex) | NVIDIA Open Model (weights) | NVIDIA's full-duplex speech-to-speech model with controllable voice and role, built on Moshi's weights. English only. Weights under the NVIDIA Open Model License, which allows commercial use. |
+| [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) | ![GitHub stars](https://badgen.net/github/stars/QwenLM/Qwen3-Omni) | Apache-2.0 | End-to-end omni-modal model (text, audio, image, video) with streaming speech output and audio function calls. Hears 19 languages including Vietnamese but speaks 10, not Vietnamese; only the Instruct checkpoint speaks. |
+| [MiniCPM-o](https://github.com/OpenBMB/MiniCPM-V) | ![GitHub stars](https://badgen.net/github/stars/OpenBMB/MiniCPM-V) | Apache-2.0 | 9B omni model (MiniCPM-o 4.5) that sees, listens and speaks at once, in full- or half-duplex mode; spoken conversation in English and Chinese. With llama.cpp-omni it runs half duplex on a 16 GB Apple-silicon Mac. |
+| [Step-Audio 2](https://github.com/stepfun-ai/Step-Audio2) | ![GitHub stars](https://badgen.net/github/stars/stepfun-ai/Step-Audio2) | Apache-2.0 | End-to-end speech-to-speech model from StepFun with paralinguistic understanding and tool calling. Open weights are the 8B mini only. |
+| [Ultravox](https://github.com/fixie-ai/ultravox) | ![GitHub stars](https://badgen.net/github/stars/fixie-ai/ultravox) | MIT | Multimodal LLM that takes speech directly, without a separate STT step, and answers in text for your TTS to speak. Open weights on Llama, Gemma, Qwen and GLM backbones, each under its own licence. |
+| [Kimi-Audio](https://github.com/MoonshotAI/Kimi-Audio) | ![GitHub stars](https://badgen.net/github/stars/MoonshotAI/Kimi-Audio) | MIT | 7B audio foundation model for ASR, audio understanding and voice chat. The README puts the Qwen-derived code under Apache-2.0 and the rest under MIT. |
+| [GLM-4-Voice](https://github.com/zai-org/GLM-4-Voice) | ![GitHub stars](https://badgen.net/github/stars/zai-org/GLM-4-Voice) | Other (weights) | End-to-end Chinese-English voice chat model from Zhipu. Code under Apache-2.0; commercial use of the weights requires registering with Zhipu. |
+| [Mini-Omni2](https://github.com/gpt-omni/mini-omni2) | ![GitHub stars](https://badgen.net/github/stars/gpt-omni/mini-omni2) | MIT | Small open model (0.5B backbone) with vision and speech in and speech out, trained on English only. Interruption is listed as a feature, but its roadmap still marks it unfinished. |
+| [Sophon-Realtime](https://github.com/adventists-ai/sophon-realtime) | ![GitHub stars](https://badgen.net/github/stars/adventists-ai/sophon-realtime) | Apache-2.0 | Full-duplex voice model (v2, 29B) that keeps reasoning in a parallel stream while it talks and calls tools itself. Its authors list 14 languages including Vietnamese; one 80 GB GPU, 32 GB at 4-bit, or about 23 GB on an Apple-silicon Mac. |
+| [AmphionLive](https://github.com/AmphionTeam/AmphionLive) | ![GitHub stars](https://badgen.net/github/stars/AmphionTeam/AmphionLive) | Apache-2.0 | Full-duplex voice agent from the Amphion team: a 0.6B to 9B model listens in 80 ms frames, calls tools and hands longer work to coding agents, and a separate 2.2B Talker speaks. The 9B needs about 28 GiB in BF16; a 4-bit MLX build runs on a Mac. |
+| [FLM-Audio](https://github.com/cofe-ai/flm-audio) | ![GitHub stars](https://badgen.net/github/stars/cofe-ai/flm-audio) | Other (weights) | 8B natively full-duplex model for Chinese and English; needs at least 20 GB of GPU memory. The code is Apache-2.0, but the README and model card limit the weights to research use. |
+| [Fish Audio Realtime1-Mini](https://huggingface.co/fishaudio/realtime1-mini-thinker) | Hugging Face | Other | Hears speech directly and answers in text or tool calls (35B MoE, 3B active); pair it with a streaming TTS to speak and with its separate [turn detector](#turn-detection) for full duplex. Needs Fish Audio's own runtime code. Fish Audio Community License: commercial use is free only below USD 500,000 annual revenue, and offering the model to others as an inference API is not licensed (running it inside your own application is). |
 
 ### Commercial realtime APIs
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
 | [OpenAI Realtime API](https://developers.openai.com/api/docs/guides/realtime) | – | Commercial | Speech-to-speech over WebRTC, WebSocket or SIP, with tool calling. |
-| [Gemini Live API](https://aistudio.google.com/docs/live-api) | – | Commercial | Low-latency bidirectional voice and video with native audio and tool use. |
+| [Gemini Live API](https://aistudio.google.com/docs/live-api) | – | Commercial | Bidirectional voice and video with native audio and tool use: the turn-based `gemini-live-1`, and `gemini-live-duplex-1` (beta), a full-duplex model over WebRTC or WebSocket. |
 | [Amazon Nova Sonic](https://aws.amazon.com/nova/models/) | – | Commercial | Speech-to-speech model on Bedrock. |
 | [Hume EVI](https://www.hume.ai/) | – | Commercial | Speech-to-speech interface that responds to the user's tone of voice. |
 | [Ultravox Realtime](https://www.ultravox.ai/) | – | Commercial | Hosted Ultravox with telephony. |
@@ -573,7 +606,7 @@ Models, data and services for Vietnamese agents. Check each model card before co
 
 **Hosted models with Vietnamese support:** [Soniox](https://soniox.com/platform/vietnamese) for streaming STT and TTS, [ElevenLabs](https://elevenlabs.io/) for STT (Scribe) and low-latency TTS (Flash), and the speech-to-speech APIs [Gemini Live](https://aistudio.google.com/docs/live-api) and [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime). Try them on your own recordings: accuracy varies with accent, background noise and vocabulary.
 
-**Multilingual open models whose cards list Vietnamese:** speech-to-text [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR), [Cohere Transcribe](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026), [Nemotron ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), [Whisper](https://github.com/openai/whisper), [Moonshine](https://github.com/moonshine-ai/moonshine) and [sherpa-onnx](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-vi-2025-04-20) (Zipformer); text-to-speech [OmniVoice](https://github.com/k2-fsa/OmniVoice), [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5), [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), [Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN) (vi_VN voices), [Magpie TTS Multilingual](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) (NVIDIA Open Model License, commercial use allowed, fine-tunable with NeMo; five preset English-speaker voices, no voice cloning) and [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) (research licence); speech input for an LLM [Ultravox](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b). Listing a language is not the same as handling it well: test before you choose.
+**Multilingual open models whose cards list Vietnamese:** speech-to-text [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR), [Cohere Transcribe](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026), [Nemotron ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), [Whisper](https://github.com/openai/whisper), [Moonshine](https://github.com/moonshine-ai/moonshine) and [sherpa-onnx](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-vi-2025-04-20) (Zipformer); text-to-speech [OmniVoice](https://github.com/k2-fsa/OmniVoice), [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5), [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), [Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN) (vi_VN voices), [Magpie TTS Multilingual](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) (NVIDIA Open Model License, commercial use allowed, fine-tunable with NeMo; five preset English-speaker voices, no voice cloning) and [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) (research licence); speech input for an LLM [Ultravox](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b); speech-to-speech [Sophon-Realtime](https://github.com/adventists-ai/sophon-realtime) (full duplex, Apache-2.0, Vietnamese among the 14 languages its authors list) and [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) (hears Vietnamese but answers aloud only in 10 other languages). Listing a language is not the same as handling it well: test before you choose.
 
 ### Vietnamese speech-to-text
 
@@ -729,6 +762,7 @@ Measure what users feel: time to first audio, interruptions handled, tasks compl
 | [awesome-diarization](https://github.com/wq2012/awesome-diarization) | ![GitHub stars](https://badgen.net/github/stars/wq2012/awesome-diarization) | Apache-2.0 | Speaker diarization papers, libraries and datasets. |
 | [awesome-ai-agents](https://github.com/e2b-dev/awesome-ai-agents) | ![GitHub stars](https://badgen.net/github/stars/e2b-dev/awesome-ai-agents) | Other | AI agents in general. |
 | [whobot-ai/awesome-voice-agents](https://github.com/whobot-ai/awesome-voice-agents) | ![GitHub stars](https://badgen.net/github/stars/whobot-ai/awesome-voice-agents) | CC0-1.0 | A broader voice agent list in English and Chinese, and the inspiration for this one. |
+| [Awesome-Full-Duplex-SDM](https://github.com/Ruiqi-Yan/Awesome-Full-Duplex-SDM) | ![GitHub stars](https://badgen.net/github/stars/Ruiqi-Yan/Awesome-Full-Duplex-SDM) | Not stated | Papers, models, datasets and benchmarks for full-duplex spoken dialogue, updated as new models appear. |
 
 ## Contributing
 
