@@ -897,6 +897,7 @@ Hosted STT and TTS commonly plugged into the frameworks above. The list is not e
 | :--- | :--- | :--- | :--- |
 | [ElevenLabs](https://elevenlabs.io/) | – | Commercial | Expressive TTS and voice cloning, plus a conversational agents platform. |
 | [Cartesia](https://www.cartesia.ai/) | – | Commercial | Low-latency streaming TTS (Sonic) and STT, built for agents. |
+| [Magic Hour](https://magichour.ai/products/ai-voice-generator) | – | Commercial | Hosted text-to-speech platform with a REST [API](https://docs.magichour.ai/api-reference/audio-projects/ai-voice-generator) and official SDKs for integrating generated voice audio into applications and agents. |
 
 ### Voice agent platforms
 
