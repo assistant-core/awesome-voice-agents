@@ -25,7 +25,7 @@
 Bản tiếng Việt này là **phần hướng dẫn**: giải thích cách một voice agent hoạt động, gợi ý nên bắt đầu từ đâu, và liệt kê đầy đủ tài nguyên cho tiếng Việt. Danh sách đầy đủ hơn 300 project nằm ở [bản tiếng Anh](README.md); mỗi nhóm bên dưới có link thẳng tới bảng tương ứng.
 
 > [!NOTE]
-> **Mọi mục đều được kiểm tra trước khi đưa vào:** repo GitHub còn tồn tại đúng tên và không bị archive, model và dataset trên Hugging Face còn truy cập được. CI kiểm tra lại hằng tuần. Danh sách do [Assistant Core](https://github.com/assistant-core) duy trì.
+> **Mọi mục đều được kiểm tra trước khi đưa vào:** repo GitHub còn tồn tại đúng tên và không bị archive, model và dataset trên Hugging Face còn truy cập được. CI kiểm tra lại hằng tuần. Danh sách do [Vector Nguyen](https://github.com/vectornguyen76) duy trì.
 
 ## Mục lục
 
@@ -240,6 +240,6 @@ Rất hoan nghênh góp ý. Đọc [CONTRIBUTING.md](CONTRIBUTING.md) rồi mở
 
 **Nếu danh sách này giúp bạn tiết kiệm thời gian, một ⭐ sẽ giúp người khác tìm thấy nó.**
 
-<sub>Do <a href="https://github.com/assistant-core">Assistant Core</a> và cộng đồng duy trì · <a href="#mục-lục">↑ Lên đầu trang</a></sub>
+<sub>Do <a href="https://github.com/vectornguyen76">Vector Nguyen</a> và cộng đồng duy trì · <a href="#mục-lục">↑ Lên đầu trang</a></sub>
 
 </div>
