@@ -174,7 +174,7 @@ Common starting points for each need, not a ranking. Each name links to its entr
 | Speech-to-text on your own GPU | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) or [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | [Speech-to-text](#speech-to-text) |
 | Speech-to-text on a device | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), [whisper.cpp](https://github.com/ggml-org/whisper.cpp) or [Moonshine](https://github.com/moonshine-ai/moonshine) | [On-device runtimes](#on-device-runtimes) |
 | Text-to-speech on a CPU | [Kokoro](https://github.com/hexgrad/kokoro) or [Piper](https://github.com/OHF-Voice/piper1-gpl) | [Fast and streaming models](#fast-and-streaming-models) |
-| Text-to-speech with voice cloning | [Chatterbox](https://github.com/resemble-ai/chatterbox) or [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | [Expressive and voice-cloning models](#expressive-and-voice-cloning-models) |
+| Text-to-speech with voice cloning | [Chatterbox](https://github.com/resemble-ai/chatterbox) or [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | [Fast and streaming models](#fast-and-streaming-models) |
 | One model that listens and speaks | [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime), [Gemini Live](https://aistudio.google.com/docs/live-api), or [Moshi](https://github.com/kyutai-labs/moshi) to self-host | [Speech-to-speech models](#speech-to-speech-models) |
 | A phone number | [Twilio Media Streams](https://www.twilio.com/docs/voice/media-streams) or [jambonz](https://github.com/jambonz/jambonz-feature-server) to self-host | [Telephony and transport](#telephony-and-transport) |
 | Knowing who is speaking | [WeSpeaker](https://github.com/wenet-e2e/wespeaker) for voiceprints, [pyannote.audio](https://github.com/pyannote/pyannote-audio) for diarization | [Speaker recognition](#speaker-recognition-voiceprint) |
@@ -361,8 +361,8 @@ Telling who is speaking. Agents use it to greet a known user, answer only the de
 | [Alkove](https://github.com/alkove-ai/alkove) | ![GitHub stars](https://badgen.net/github/stars/alkove-ai/alkove) | Apache-2.0 | On-device voiceprints, wake words, VAD and voice isolation for the browser, Python, Android and iOS. Code and weights Apache-2.0. |
 | [voiceprint-api](https://github.com/xinnan-tech/voiceprint-api) | ![GitHub stars](https://badgen.net/github/stars/xinnan-tech/voiceprint-api) | Apache-2.0 | 3D-Speaker HTTP service that tells the XiaoZhi server which enrolled person is talking. |
 | [VoiceprintRecognition-Pytorch](https://github.com/yeyupiaoling/VoiceprintRecognition-Pytorch) | ![GitHub stars](https://badgen.net/github/stars/yeyupiaoling/VoiceprintRecognition-Pytorch) | Apache-2.0 | Train and run ECAPA-TDNN, CAM++, ERes2Net and other voiceprint models, with enrollment and recognition scripts (docs in Chinese). |
-| [Picovoice Eagle](https://github.com/Picovoice/eagle) | ![GitHub stars](https://badgen.net/github/stars/Picovoice/eagle) | Commercial, free tier | Commercial on-device speaker recognition engine, free for personal use. |
 | [Resemblyzer](https://github.com/resemble-ai/Resemblyzer) | ![GitHub stars](https://badgen.net/github/stars/resemble-ai/Resemblyzer) | Apache-2.0 | Simple voice comparison with d-vectors. No longer developed; useful for quick experiments. |
+| [Picovoice Eagle](https://github.com/Picovoice/eagle) | ![GitHub stars](https://badgen.net/github/stars/Picovoice/eagle) | Commercial, free tier | Commercial on-device speaker recognition engine, free for personal use. |
 
 ### Speaker diarization
 
@@ -415,6 +415,7 @@ For agents, streaming matters as much as accuracy: partial results while the use
 | [Whisper](https://github.com/openai/whisper) | ![GitHub stars](https://badgen.net/github/stars/openai/whisper) | MIT | OpenAI's multilingual ASR model; the base for many of the projects below. Not streaming by design. |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | ![GitHub stars](https://badgen.net/github/stars/SYSTRAN/faster-whisper) | MIT | Whisper on CTranslate2: several times faster with less memory. |
 | [WhisperX](https://github.com/m-bain/whisperX) | ![GitHub stars](https://badgen.net/github/stars/m-bain/whisperX) | BSD-2-Clause | Whisper with word-level timestamps and speaker diarization. |
+| [Distil-Whisper](https://github.com/huggingface/distil-whisper) | ![GitHub stars](https://badgen.net/github/stars/huggingface/distil-whisper) | MIT | Distilled Whisper: much faster, near the original accuracy for English. |
 | [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | Hugging Face | CC-BY-4.0 | Fast, accurate ASR for 25 European languages, with timestamps. |
 | [NVIDIA NeMo](https://github.com/NVIDIA-NeMo/Speech) | ![GitHub stars](https://badgen.net/github/stars/NVIDIA-NeMo/Speech) | Apache-2.0 | Toolkit behind the Parakeet and Canary ASR models, with training and streaming inference. |
 | [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) | ![GitHub stars](https://badgen.net/github/stars/QwenLM/Qwen3-ASR) | Apache-2.0 | Multilingual ASR models from the Qwen team. |
@@ -424,7 +425,6 @@ For agents, streaming matters as much as accuracy: partial results while the use
 | [FunASR](https://github.com/modelscope/FunASR) | ![GitHub stars](https://badgen.net/github/stars/modelscope/FunASR) | MIT | Industrial ASR toolkit with streaming Paraformer, VAD and punctuation models. |
 | [Vosk](https://github.com/alphacep/vosk-api) | ![GitHub stars](https://badgen.net/github/stars/alphacep/vosk-api) | Apache-2.0 | Offline ASR for 20+ languages on Raspberry Pi, Android and iOS. Small models, modest accuracy. |
 | [Voxtral](https://mistral.ai/news/voxtral/) | – | Apache-2.0 | Mistral's open-weight audio LLMs for transcription and spoken Q&A. |
-| [Distil-Whisper](https://github.com/huggingface/distil-whisper) | ![GitHub stars](https://badgen.net/github/stars/huggingface/distil-whisper) | MIT | Distilled Whisper: much faster, near the original accuracy for English. |
 
 ### Streaming servers
 
@@ -543,31 +543,31 @@ Checked against each project's README, model card and licence on 2026-12-17. "No
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
+| [Sophon-Realtime](https://github.com/adventists-ai/sophon-realtime) | ![GitHub stars](https://badgen.net/github/stars/adventists-ai/sophon-realtime) | Apache-2.0 | Full-duplex voice model (v2, 29B) that keeps reasoning in a parallel stream while it talks and calls tools itself. Its authors list 14 languages including Vietnamese; one 80 GB GPU, 32 GB at 4-bit, or about 23 GB on an Apple-silicon Mac. |
+| [AmphionLive](https://github.com/AmphionTeam/AmphionLive) | ![GitHub stars](https://badgen.net/github/stars/AmphionTeam/AmphionLive) | Apache-2.0 | Full-duplex voice agent from the Amphion team: a 0.6B to 9B model listens in 80 ms frames, calls tools and hands longer work to coding agents, and a separate 2.2B Talker speaks. The 9B needs about 28 GiB in BF16; a 4-bit MLX build runs on a Mac. |
+| [MiniCPM-o](https://github.com/OpenBMB/MiniCPM-V) | ![GitHub stars](https://badgen.net/github/stars/OpenBMB/MiniCPM-V) | Apache-2.0 | 9B omni model (MiniCPM-o 4.5) that sees, listens and speaks at once, in full- or half-duplex mode; spoken conversation in English and Chinese. With llama.cpp-omni it runs half duplex on a 16 GB Apple-silicon Mac. |
 | [Moshi](https://github.com/kyutai-labs/moshi) | ![GitHub stars](https://badgen.net/github/stars/kyutai-labs/moshi) | Apache-2.0, CC-BY (weights) | Full-duplex speech-text model from Kyutai: listens and speaks at the same time, with about 200 ms latency. English only; the PyTorch version needs a 24 GB GPU, and there are MLX and Rust versions. |
 | [MoshiRAG](https://github.com/kyutai-labs/moshi-rag) | ![GitHub stars](https://badgen.net/github/stars/kyutai-labs/moshi-rag) | Apache-2.0, CC-BY (weights) | Moshi that looks things up while it talks: a separate text LLM answers retrieval requests in the background. English, one female voice. |
 | [PersonaPlex](https://github.com/NVIDIA/personaplex) | ![GitHub stars](https://badgen.net/github/stars/NVIDIA/personaplex) | NVIDIA Open Model (weights) | NVIDIA's full-duplex speech-to-speech model with controllable voice and role, built on Moshi's weights. English only. Weights under the NVIDIA Open Model License, which allows commercial use. |
+| [FLM-Audio](https://github.com/cofe-ai/flm-audio) | ![GitHub stars](https://badgen.net/github/stars/cofe-ai/flm-audio) | Other (weights) | 8B natively full-duplex model for Chinese and English; needs at least 20 GB of GPU memory. The code is Apache-2.0, but the README and model card limit the weights to research use. |
+| [Fish Audio Realtime1-Mini](https://huggingface.co/fishaudio/realtime1-mini-thinker) | Hugging Face | Other | Hears speech directly and answers in text or tool calls (35B MoE, 3B active); pair it with a streaming TTS to speak and with its separate [turn detector](#turn-detection) for full duplex. Needs Fish Audio's own runtime code. Fish Audio Community License: commercial use is free only below USD 500,000 annual revenue, and offering the model to others as an inference API is not licensed (running it inside your own application is). |
 | [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) | ![GitHub stars](https://badgen.net/github/stars/QwenLM/Qwen3-Omni) | Apache-2.0 | End-to-end omni-modal model (text, audio, image, video) with streaming speech output and audio function calls. Hears 19 languages including Vietnamese but speaks 10, not Vietnamese; only the Instruct checkpoint speaks. |
-| [MiniCPM-o](https://github.com/OpenBMB/MiniCPM-V) | ![GitHub stars](https://badgen.net/github/stars/OpenBMB/MiniCPM-V) | Apache-2.0 | 9B omni model (MiniCPM-o 4.5) that sees, listens and speaks at once, in full- or half-duplex mode; spoken conversation in English and Chinese. With llama.cpp-omni it runs half duplex on a 16 GB Apple-silicon Mac. |
 | [Step-Audio 2](https://github.com/stepfun-ai/Step-Audio2) | ![GitHub stars](https://badgen.net/github/stars/stepfun-ai/Step-Audio2) | Apache-2.0 | End-to-end speech-to-speech model from StepFun with paralinguistic understanding and tool calling. Open weights are the 8B mini only. |
 | [Ultravox](https://github.com/fixie-ai/ultravox) | ![GitHub stars](https://badgen.net/github/stars/fixie-ai/ultravox) | MIT | Multimodal LLM that takes speech directly, without a separate STT step, and answers in text for your TTS to speak. Open weights on Llama, Gemma, Qwen and GLM backbones, each under its own licence. |
 | [Kimi-Audio](https://github.com/MoonshotAI/Kimi-Audio) | ![GitHub stars](https://badgen.net/github/stars/MoonshotAI/Kimi-Audio) | MIT | 7B audio foundation model for ASR, audio understanding and voice chat. The README puts the Qwen-derived code under Apache-2.0 and the rest under MIT. |
 | [GLM-4-Voice](https://github.com/zai-org/GLM-4-Voice) | ![GitHub stars](https://badgen.net/github/stars/zai-org/GLM-4-Voice) | Other (weights) | End-to-end Chinese-English voice chat model from Zhipu. Code under Apache-2.0; commercial use of the weights requires registering with Zhipu. |
 | [Mini-Omni2](https://github.com/gpt-omni/mini-omni2) | ![GitHub stars](https://badgen.net/github/stars/gpt-omni/mini-omni2) | MIT | Small open model (0.5B backbone) with vision and speech in and speech out, trained on English only. Interruption is listed as a feature, but its roadmap still marks it unfinished. |
-| [Sophon-Realtime](https://github.com/adventists-ai/sophon-realtime) | ![GitHub stars](https://badgen.net/github/stars/adventists-ai/sophon-realtime) | Apache-2.0 | Full-duplex voice model (v2, 29B) that keeps reasoning in a parallel stream while it talks and calls tools itself. Its authors list 14 languages including Vietnamese; one 80 GB GPU, 32 GB at 4-bit, or about 23 GB on an Apple-silicon Mac. |
-| [AmphionLive](https://github.com/AmphionTeam/AmphionLive) | ![GitHub stars](https://badgen.net/github/stars/AmphionTeam/AmphionLive) | Apache-2.0 | Full-duplex voice agent from the Amphion team: a 0.6B to 9B model listens in 80 ms frames, calls tools and hands longer work to coding agents, and a separate 2.2B Talker speaks. The 9B needs about 28 GiB in BF16; a 4-bit MLX build runs on a Mac. |
-| [FLM-Audio](https://github.com/cofe-ai/flm-audio) | ![GitHub stars](https://badgen.net/github/stars/cofe-ai/flm-audio) | Other (weights) | 8B natively full-duplex model for Chinese and English; needs at least 20 GB of GPU memory. The code is Apache-2.0, but the README and model card limit the weights to research use. |
-| [Fish Audio Realtime1-Mini](https://huggingface.co/fishaudio/realtime1-mini-thinker) | Hugging Face | Other | Hears speech directly and answers in text or tool calls (35B MoE, 3B active); pair it with a streaming TTS to speak and with its separate [turn detector](#turn-detection) for full duplex. Needs Fish Audio's own runtime code. Fish Audio Community License: commercial use is free only below USD 500,000 annual revenue, and offering the model to others as an inference API is not licensed (running it inside your own application is). |
 
 ### Commercial realtime APIs
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
 | [OpenAI Realtime API](https://developers.openai.com/api/docs/guides/realtime) | – | Commercial | Speech-to-speech over WebRTC, WebSocket or SIP, with tool calling. |
+| [OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live) | – | Commercial | Full-duplex voice model that listens while it speaks and hands reasoning and tools to a Responses model or to your own agent. Separate API and events from the Realtime API. |
 | [Gemini Live API](https://aistudio.google.com/docs/live-api) | – | Commercial | Bidirectional voice and video with native audio and tool use: the turn-based `gemini-live-1`, and `gemini-live-duplex-1` (beta), a full-duplex model over WebRTC or WebSocket. |
 | [Amazon Nova Sonic](https://aws.amazon.com/nova/models/) | – | Commercial | Speech-to-speech model on Bedrock. |
 | [Hume EVI](https://www.hume.ai/) | – | Commercial | Speech-to-speech interface that responds to the user's tone of voice. |
 | [Ultravox Realtime](https://www.ultravox.ai/) | – | Commercial | Hosted Ultravox with telephony. |
-| [OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live) | – | Commercial | Full-duplex voice model that listens while it speaks and hands reasoning and tools to a Responses model or to your own agent. Separate API and events from the Realtime API. |
 | [xAI Grok Voice](https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech) | – | Commercial | Grok speech-to-speech over a Realtime-style WebSocket, with server VAD, function calling and hosted search tools. |
 | [Azure Voice Live](https://learn.microsoft.com/azure/ai-services/speech-service/voice-live) | – | Commercial | Managed voice layer on Azure: realtime models or text models with Azure speech around them, plus server-side noise suppression, echo cancellation and avatars. |
 
@@ -579,8 +579,8 @@ Checked against each project's README, model card and licence on 2026-12-17. "No
 | :--- | :--- | :--- | :--- |
 | [openWakeWord](https://github.com/dscripka/openWakeWord) | ![GitHub stars](https://badgen.net/github/stars/dscripka/openWakeWord) | Apache-2.0 | Open wake-word detection, trainable on synthetic speech. |
 | [microWakeWord](https://github.com/kahrendt/microWakeWord) | ![GitHub stars](https://badgen.net/github/stars/kahrendt/microWakeWord) | Apache-2.0 | Wake-word training framework for microcontrollers; used by ESPHome voice devices. |
-| [Porcupine](https://github.com/Picovoice/porcupine) | ![GitHub stars](https://badgen.net/github/stars/Picovoice/porcupine) | Commercial, free tier | Commercial on-device wake-word engine, free for personal use. |
 | [ESP-SR](https://github.com/espressif/esp-sr) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-sr) | Other | Espressif's speech library: WakeNet wake words, MultiNet commands and an audio front end. |
+| [Porcupine](https://github.com/Picovoice/porcupine) | ![GitHub stars](https://badgen.net/github/stars/Picovoice/porcupine) | Commercial, free tier | Commercial on-device wake-word engine, free for personal use. |
 
 <div align="right"><a href="#contents">↑ Back to contents</a></div>
 
@@ -600,8 +600,9 @@ Voice agents in hardware: AI toys and companions, desktop robots (embodied AI), 
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
-| [XiaoZhi guides](https://docs.xiaozhi.me/en/) | – | – | Official documentation: flashing firmware, breadboard builds and the console at xiaozhi.me. |
 | [XiaoZhi ESP32](https://github.com/78/xiaozhi-esp32) | ![GitHub stars](https://badgen.net/github/stars/78/xiaozhi-esp32) | MIT | MIT firmware for ESP32, C3, C5, C6, S3 and P4: offline wake word, WebSocket or MQTT + UDP transport, full-duplex on boards with echo cancellation, device-side MCP, speaker ID with 3D-Speaker, screens, cameras and 4G. Over 130 boards, including the Otto and ElectronBot robots and the ESP-Hi robot dog. |
+| [xiaozhi-sf32](https://github.com/78/xiaozhi-sf32) | ![GitHub stars](https://badgen.net/github/stars/78/xiaozhi-sf32) | MIT | XiaoZhi on SiFli SF32 Bluetooth chips. |
+| [XiaoZhi guides](https://docs.xiaozhi.me/en/) | – | – | Official documentation: flashing firmware, breadboard builds and the console at xiaozhi.me. |
 | [WebSocket protocol](https://github.com/78/xiaozhi-esp32/blob/main/docs/websocket.md) | – | – | The device–server protocol: hello handshake, Opus audio frames, listen/stt/tts/llm messages and MCP payloads. The starting point for writing a compatible server or client. |
 | [Device MCP guide](https://github.com/78/xiaozhi-esp32/blob/main/docs/mcp-usage.md) | – | – | How to register tools on the device (`AddTool`, user-only tools) and how the backend discovers and calls them. |
 | [Custom board guide](https://github.com/78/xiaozhi-esp32/blob/main/docs/custom-board.md) | – | – | How to add your own hardware: audio codec, display, buttons and LEDs. |
@@ -614,7 +615,6 @@ Voice agents in hardware: AI toys and companions, desktop robots (embodied AI), 
 | [xiaozhi-android-client](https://github.com/TOM88812/xiaozhi-android-client) | ![GitHub stars](https://badgen.net/github/stars/TOM88812/xiaozhi-android-client) | Apache-2.0 | Flutter voice client for Android and iOS that speaks the XiaoZhi protocol. |
 | [xiaozhi-ios](https://github.com/goodko/xiaozhi-ios) | ![GitHub stars](https://badgen.net/github/stars/goodko/xiaozhi-ios) | MIT | SwiftUI client with a Live2D avatar, realtime voice and MCP tools. |
 | [xiaozhi-linux](https://github.com/100askTeam/xiaozhi-linux) | ![GitHub stars](https://badgen.net/github/stars/100askTeam/xiaozhi-linux) | Not stated | XiaoZhi client for embedded Linux boards. |
-| [xiaozhi-sf32](https://github.com/78/xiaozhi-sf32) | ![GitHub stars](https://badgen.net/github/stars/78/xiaozhi-sf32) | MIT | XiaoZhi on SiFli SF32 Bluetooth chips. |
 | [solution-xiaozhiAI](https://github.com/QuecPython/solution-xiaozhiAI) | ![GitHub stars](https://badgen.net/github/stars/QuecPython/solution-xiaozhiAI) | Not stated | XiaoZhi on Quectel 4G modules with QuecPython. |
 | [mcp-calculator](https://github.com/78/mcp-calculator) | ![GitHub stars](https://badgen.net/github/stars/78/mcp-calculator) | Not stated | Sample that connects local MCP tools to a XiaoZhi MCP endpoint over WebSocket. |
 | [mcp-endpoint-server](https://github.com/xinnan-tech/mcp-endpoint-server) | ![GitHub stars](https://badgen.net/github/stars/xinnan-tech/mcp-endpoint-server) | MIT | Self-hosted MCP endpoint, so your own tools can register with a self-hosted XiaoZhi server. |
@@ -634,10 +634,10 @@ Voice agents in hardware: AI toys and companions, desktop robots (embodied AI), 
 | [Pipecat ESP32](https://github.com/pipecat-ai/pipecat-esp32) | ![GitHub stars](https://badgen.net/github/stars/pipecat-ai/pipecat-esp32) | MIT | Pipecat client SDK for ESP32 over WebRTC. |
 | [OpenAI Realtime Embedded](https://github.com/openai/openai-realtime-embedded) | ![GitHub stars](https://badgen.net/github/stars/openai/openai-realtime-embedded) | MIT | Realtime API on microcontrollers over WebRTC. |
 | [ESP WebRTC Solution](https://github.com/espressif/esp-webrtc-solution) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-webrtc-solution) | Not stated | Espressif's WebRTC stack for ESP32, with demos for the OpenAI Realtime API and Agora voice agents. |
-| [EchoKit Box](https://github.com/second-state/echokit_box) | ![GitHub stars](https://badgen.net/github/stars/second-state/echokit_box) | GPL-3.0 | ESP32 firmware for the EchoKit voice device; pairs with EchoKit Server. |
 | [ESP-ADF](https://github.com/espressif/esp-adf) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-adf) | Other | Espressif's audio framework: codecs, pipelines and echo cancellation. |
 | [ESP-Skainet](https://github.com/espressif/esp-skainet) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-skainet) | Other | Espressif's offline voice assistant reference. |
 | [ESP-BOX](https://github.com/espressif/esp-box) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-box) | Apache-2.0 | Espressif's ESP32-S3-BOX development kit, with microphones, speaker and screen: a common first target for XiaoZhi and other voice firmware. |
+| [EchoKit Box](https://github.com/second-state/echokit_box) | ![GitHub stars](https://badgen.net/github/stars/second-state/echokit_box) | GPL-3.0 | ESP32 firmware for the EchoKit voice device; pairs with EchoKit Server. |
 | [StackFlow](https://github.com/m5stack/StackFlow) | ![GitHub stars](https://badgen.net/github/stars/m5stack/StackFlow) | MIT | M5Stack's on-device AI framework (ASR, LLM, TTS) for its LLM modules. |
 | [TuyaOpen](https://github.com/tuya/TuyaOpen) | ![GitHub stars](https://badgen.net/github/stars/tuya/TuyaOpen) | Other | Tuya's open AI + IoT SDK for its T-series chips and ESP32: wake word, ASR, TTS and LLM agents, with Tuya Cloud for remote control and OTA. |
 
@@ -756,19 +756,19 @@ This section is also in the [Vietnamese guide](README.vi.md#giọng-nói-tiếng
 | :--- | :--- | :--- | :--- |
 | [viVoice](https://huggingface.co/datasets/capleaf/viVoice) | Hugging Face | CC-BY-NC-SA-4.0 | About 1,000 hours of cleaned Vietnamese speech from YouTube for TTS. |
 | [PhoAudiobook](https://huggingface.co/datasets/thivux/phoaudiobook) | Hugging Face | Other | Large Vietnamese audiobook corpus for long-form TTS. Gated: research or educational use only, no redistribution. |
+| [Dolly-Audio](https://huggingface.co/datasets/dolly-vn/dolly-audio-1000h-vietnamese) | Hugging Face | CC-BY-NC-SA-4.0 | About 1,000 hours of multi-speaker Vietnamese speech for TTS. Research use only. |
 | [Bud500](https://huggingface.co/datasets/linhtran92/viet_bud500) | Hugging Face | CC-BY-NC-SA-4.0 | About 500 hours of diverse Vietnamese ASR data. |
 | [VLSP 2020 (100h)](https://huggingface.co/datasets/doof-ferb/vlsp2020_vinai_100h) | Hugging Face | CC-BY-4.0 | 100 hours of Vietnamese ASR data released for VLSP 2020. |
 | [VIVOS](https://huggingface.co/datasets/AILAB-VNUHCM/vivos) | Hugging Face | CC-BY-NC-SA-4.0 | Classic 15-hour read-speech corpus from VNU-HCM. |
 | [VietMed](https://huggingface.co/datasets/leduckhai/VietMed) | Hugging Face | MIT | Vietnamese medical speech recognition dataset. |
 | [ViMD](https://huggingface.co/datasets/nguyendv02/ViMD_Dataset) | Hugging Face | CC-BY-NC-ND-4.0 | Multi-dialect Vietnamese speech covering all 63 provinces. |
 | [Common Voice (Vietnamese)](https://commonvoice.mozilla.org/vi) | – | CC0-1.0 | Crowd-sourced Vietnamese recordings from Mozilla. |
+| [VietSpeech](https://huggingface.co/datasets/NhutP/VietSpeech) | Hugging Face | Apache-2.0 | About 1,100 hours of Vietnamese ASR data from social media, covering Northern, Central and Southern accents. Access needs a sign-in on Hugging Face. |
 | [Vietnam-Celeb](https://github.com/thanhpv2102/Vietnam-Celeb.Interspeech) | ![GitHub stars](https://badgen.net/github/stars/thanhpv2102/Vietnam-Celeb.Interspeech) | Not stated | Speaker recognition dataset: about 87,000 noisy, spontaneous utterances from 1,000 speakers across the three main dialects (Interspeech 2023). |
 | [VoxVietnam](https://huggingface.co/datasets/hustep-lab/VoxVietnam-Dataset) | Hugging Face | CC-BY-NC-4.0 | Multi-genre speaker recognition dataset: about 187,000 utterances from 1,406 speakers. |
 | [FLEURS](https://huggingface.co/datasets/google/fleurs) | Hugging Face | CC-BY-4.0 | Multilingual benchmark with a Vietnamese (vi_vn) split. |
 | [Vietnamese ASR leaderboard](https://huggingface.co/datasets/VietAudio-team/Vietnamese-asr-leaderboard) | Hugging Face | Apache-2.0 | Results of open and commercial ASR systems on Vietnamese test sets. |
-| [Dolly-Audio](https://huggingface.co/datasets/dolly-vn/dolly-audio-1000h-vietnamese) | Hugging Face | CC-BY-NC-SA-4.0 | About 1,000 hours of multi-speaker Vietnamese speech for TTS. Research use only. |
 | [vi-asr-bench](https://github.com/nhathoang0110/vi-asr-bench) | ![GitHub stars](https://badgen.net/github/stars/nhathoang0110/vi-asr-bench) | Apache-2.0 | Reproducible Vietnamese ASR evaluation: 14 public test sets, one text normaliser, and the published transcripts of every open model and API it scores (31 so far). It checks that streaming models really stream and marks test sets a model was trained on. |
-| [VietSpeech](https://huggingface.co/datasets/NhutP/VietSpeech) | Hugging Face | Apache-2.0 | About 1,100 hours of Vietnamese ASR data from social media, covering Northern, Central and Southern accents. Access needs a sign-in on Hugging Face. |
 
 ### Vietnamese tools
 

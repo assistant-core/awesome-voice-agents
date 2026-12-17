@@ -93,7 +93,7 @@ Cách còn lại là **model speech-to-speech**: một model vừa nghe vừa n�
 | STT chạy trên GPU của mình | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) hoặc [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | [Speech-to-text](README.md#speech-to-text) |
 | STT chạy trên thiết bị | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), [whisper.cpp](https://github.com/ggml-org/whisper.cpp) hoặc [Moonshine](https://github.com/moonshine-ai/moonshine) | [On-device runtimes](README.md#on-device-runtimes) |
 | TTS chạy trên CPU | [Kokoro](https://github.com/hexgrad/kokoro) hoặc [Piper](https://github.com/OHF-Voice/piper1-gpl) | [Fast and streaming models](README.md#fast-and-streaming-models) |
-| TTS có clone giọng | [Chatterbox](https://github.com/resemble-ai/chatterbox) hoặc [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | [Expressive and voice-cloning models](README.md#expressive-and-voice-cloning-models) |
+| TTS có clone giọng | [Chatterbox](https://github.com/resemble-ai/chatterbox) hoặc [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | [Fast and streaming models](README.md#fast-and-streaming-models) |
 | Một model vừa nghe vừa nói | [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime), [Gemini Live](https://aistudio.google.com/docs/live-api), hoặc [Moshi](https://github.com/kyutai-labs/moshi) nếu muốn tự host | [Speech-to-speech models](README.md#speech-to-speech-models) |
 | Số điện thoại cho agent | [Twilio Media Streams](https://www.twilio.com/docs/voice/media-streams), hoặc [jambonz](https://github.com/jambonz/jambonz-feature-server) nếu muốn tự host | [Telephony and transport](README.md#telephony-and-transport) |
 | Biết ai đang nói | [WeSpeaker](https://github.com/wenet-e2e/wespeaker) cho voiceprint, [pyannote.audio](https://github.com/pyannote/pyannote-audio) để tách người nói | [Speaker recognition](README.md#speaker-recognition-voiceprint) |
@@ -197,19 +197,19 @@ Model, dữ liệu và dịch vụ cho voice agent tiếng Việt.
 | :--- | :--- | :--- | :--- |
 | [viVoice](https://huggingface.co/datasets/capleaf/viVoice) | Hugging Face | CC-BY-NC-SA-4.0 | Khoảng 1.000 giờ giọng nói tiếng Việt đã làm sạch, lấy từ YouTube, dùng để train TTS. |
 | [PhoAudiobook](https://huggingface.co/datasets/thivux/phoaudiobook) | Hugging Face | Other | Kho sách nói tiếng Việt lớn, dùng cho TTS đoạn dài. Cần xin quyền truy cập; chỉ dùng cho nghiên cứu hoặc giáo dục, không được phân phối lại. |
+| [Dolly-Audio](https://huggingface.co/datasets/dolly-vn/dolly-audio-1000h-vietnamese) | Hugging Face | CC-BY-NC-SA-4.0 | Khoảng 1.000 giờ giọng nói tiếng Việt nhiều người đọc, dùng cho TTS. Chỉ dùng cho nghiên cứu. |
 | [Bud500](https://huggingface.co/datasets/linhtran92/viet_bud500) | Hugging Face | CC-BY-NC-SA-4.0 | Khoảng 500 giờ dữ liệu ASR tiếng Việt đa dạng. |
 | [VLSP 2020 (100h)](https://huggingface.co/datasets/doof-ferb/vlsp2020_vinai_100h) | Hugging Face | CC-BY-4.0 | 100 giờ dữ liệu ASR tiếng Việt công bố cho VLSP 2020. |
 | [VIVOS](https://huggingface.co/datasets/AILAB-VNUHCM/vivos) | Hugging Face | CC-BY-NC-SA-4.0 | Bộ dữ liệu đọc văn bản 15 giờ kinh điển của ĐHQG TP.HCM. |
 | [VietMed](https://huggingface.co/datasets/leduckhai/VietMed) | Hugging Face | MIT | Dữ liệu nhận dạng giọng nói tiếng Việt trong lĩnh vực y tế. |
 | [ViMD](https://huggingface.co/datasets/nguyendv02/ViMD_Dataset) | Hugging Face | CC-BY-NC-ND-4.0 | Giọng nói tiếng Việt đa phương ngữ, phủ cả 63 tỉnh thành. |
 | [Common Voice (Vietnamese)](https://commonvoice.mozilla.org/vi) | – | CC0-1.0 | Bản ghi tiếng Việt do cộng đồng đóng góp, thuộc dự án Common Voice của Mozilla. |
+| [VietSpeech](https://huggingface.co/datasets/NhutP/VietSpeech) | Hugging Face | Apache-2.0 | Khoảng 1.100 giờ dữ liệu ASR tiếng Việt từ mạng xã hội, đủ giọng Bắc, Trung, Nam. Cần đăng nhập Hugging Face để tải. |
 | [Vietnam-Celeb](https://github.com/thanhpv2102/Vietnam-Celeb.Interspeech) | ![GitHub stars](https://badgen.net/github/stars/thanhpv2102/Vietnam-Celeb.Interspeech) | Not stated | Dữ liệu nhận dạng người nói: khoảng 87.000 câu nói tự nhiên, nhiều nhiễu, của 1.000 người, đủ ba vùng giọng chính (Interspeech 2023). |
 | [VoxVietnam](https://huggingface.co/datasets/hustep-lab/VoxVietnam-Dataset) | Hugging Face | CC-BY-NC-4.0 | Dữ liệu nhận dạng người nói đa thể loại: khoảng 187.000 câu của 1.406 người. |
 | [FLEURS](https://huggingface.co/datasets/google/fleurs) | Hugging Face | CC-BY-4.0 | Benchmark đa ngôn ngữ, có phần tiếng Việt (vi_vn). |
 | [Vietnamese ASR leaderboard](https://huggingface.co/datasets/VietAudio-team/Vietnamese-asr-leaderboard) | Hugging Face | Apache-2.0 | Kết quả của các hệ thống ASR mở và thương mại trên các bộ test tiếng Việt. |
-| [Dolly-Audio](https://huggingface.co/datasets/dolly-vn/dolly-audio-1000h-vietnamese) | Hugging Face | CC-BY-NC-SA-4.0 | Khoảng 1.000 giờ giọng nói tiếng Việt nhiều người đọc, dùng cho TTS. Chỉ dùng cho nghiên cứu. |
 | [vi-asr-bench](https://github.com/nhathoang0110/vi-asr-bench) | ![GitHub stars](https://badgen.net/github/stars/nhathoang0110/vi-asr-bench) | Apache-2.0 | Bộ đánh giá ASR tiếng Việt tái lập được: 14 bộ test công khai, một bộ chuẩn hoá văn bản chung, và công bố transcript của mọi model mở và API được chấm (hiện 31 hệ thống). Có bước kiểm tra model streaming có thật sự streaming không, và đánh dấu tập test mà model đã train trên cùng nguồn. |
-| [VietSpeech](https://huggingface.co/datasets/NhutP/VietSpeech) | Hugging Face | Apache-2.0 | Khoảng 1.100 giờ dữ liệu ASR tiếng Việt từ mạng xã hội, đủ giọng Bắc, Trung, Nam. Cần đăng nhập Hugging Face để tải. |
 
 ### Công cụ tiếng Việt
 
