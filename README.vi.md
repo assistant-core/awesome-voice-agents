@@ -1,12 +1,31 @@
+<div align="center">
+
+<a href="#mục-lục">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+    <img alt="Hai sóng âm quanh một quả cầu sáng: người dùng nói, agent suy nghĩ, agent trả lời" src="assets/banner-light.svg" width="100%">
+  </picture>
+</a>
+
 # Awesome Voice Agents [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-[English](README.md) · **Tiếng Việt**
+**Framework, model, công cụ và tài liệu mã nguồn mở để xây AI agent nói chuyện được bằng giọng nói,**<br>
+**từ bot gọi điện thoại đến đồ chơi AI, robot và thiết bị nhà thông minh.**
 
-> Framework, model, công cụ và tài liệu mã nguồn mở để xây AI agent nói chuyện được bằng giọng nói, từ bot gọi điện thoại đến đồ chơi AI, robot và thiết bị nhà thông minh.
+[![Last commit](https://img.shields.io/github/last-commit/vectornguyen76/awesome-voice-agents?style=flat&label=updated&color=0891b2)](https://github.com/vectornguyen76/awesome-voice-agents/commits/main)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-e11d48?style=flat)](CONTRIBUTING.md)
+
+**[Bắt đầu từ đâu](#bắt-đầu-từ-đâu)** · **[Cách hoạt động](#voice-agent-hoạt-động-thế-nào)** · **[Tiếng Việt](#giọng-nói-tiếng-việt)** · **[Danh sách đầy đủ](README.md#contents)** · **[Đóng góp](CONTRIBUTING.md)**
+
+🇬🇧 [English](README.md) · 🇻🇳 **Tiếng Việt**
+
+</div>
 
 Bản tiếng Việt này là **phần hướng dẫn**: giải thích cách một voice agent hoạt động, gợi ý nên bắt đầu từ đâu, và liệt kê đầy đủ tài nguyên cho tiếng Việt. Danh sách đầy đủ hơn 300 project nằm ở [bản tiếng Anh](README.md); mỗi nhóm bên dưới có link thẳng tới bảng tương ứng.
 
-Mọi mục đều được kiểm tra trước khi đưa vào: repo GitHub còn tồn tại đúng tên và không bị archive, model và dataset trên Hugging Face còn truy cập được. Danh sách do [Assistant Core](https://github.com/assistant-core) duy trì.
+> [!NOTE]
+> **Mọi mục đều được kiểm tra trước khi đưa vào:** repo GitHub còn tồn tại đúng tên và không bị archive, model và dataset trên Hugging Face còn truy cập được. CI kiểm tra lại hằng tuần. Danh sách do [Assistant Core](https://github.com/assistant-core) duy trì.
 
 ## Mục lục
 
@@ -36,6 +55,15 @@ flowchart LR
     L -- luồng chữ --> X[TTS streaming]
     X -- âm thanh --> T
     V -.->|"barge-in: người dùng nói chen ngang"| X
+
+    classDef edge fill:#334155,stroke:#94a3b8,color:#ffffff
+    classDef listen fill:#0e7490,stroke:#22d3ee,color:#ffffff
+    classDef think fill:#6d28d9,stroke:#a78bfa,color:#ffffff
+    classDef speak fill:#be123c,stroke:#fb7185,color:#ffffff
+    class U,T edge
+    class V,S listen
+    class D,L think
+    class X speak
 ```
 
 - **Truyền tải (transport)** đưa âm thanh đi và về. WebRTC lo phần mạng chập chờn và khử tiếng vọng cho trình duyệt và app; cuộc gọi điện thoại đi qua SIP hoặc một WebSocket truyền luồng âm thanh cuộc gọi. Xem [Telephony and transport](README.md#telephony-and-transport).
@@ -49,6 +77,8 @@ flowchart LR
 Cách còn lại là **model speech-to-speech**: một model vừa nghe vừa nói trực tiếp. Nhanh hơn và giữ được sắc thái giọng, nhưng khó kiểm soát chính xác agent sẽ nói gì, và ít lựa chọn model và giọng hơn.
 
 Độ trễ cộng dồn qua từng khâu, cộng thêm mạng. Hãy đo từ đầu đến cuối: từ lúc người dùng ngừng nói đến khi họ nghe thấy âm thanh đầu tiên. Công cụ đo nằm ở [Evaluation and benchmarks](README.md#evaluation-and-benchmarks).
+
+<div align="right"><a href="#mục-lục">↑ Về mục lục</a></div>
 
 ## Bắt đầu từ đâu
 
@@ -71,9 +101,12 @@ Cách còn lại là **model speech-to-speech**: một model vừa nghe vừa n�
 | Tiếng Việt | [PhoWhisper](https://huggingface.co/vinai/PhoWhisper-large) hoặc [VietASR](https://github.com/dangvansam/viet-asr) để nghe, [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) để nói; [Soniox](https://soniox.com/platform/vietnamese) nếu cần API streaming có sẵn cho cả hai | [Giọng nói tiếng Việt](#giọng-nói-tiếng-việt) |
 | Kiểm thử trước khi ra mắt | [τ²-bench](https://github.com/sierra-research/tau2-bench) để chấm nhiệm vụ, [voicetest](https://github.com/voicetestdev/voicetest) để giả lập cuộc gọi | [Evaluation and benchmarks](README.md#evaluation-and-benchmarks) |
 
+<div align="right"><a href="#mục-lục">↑ Về mục lục</a></div>
+
 ## So sánh nhà cung cấp
 
-Giá và kết quả benchmark thay đổi quá nhanh để ghi vào danh sách. Khi chọn, hãy xem trang giá của từng nhà cung cấp và các bảng xếp hạng bên dưới.
+> [!NOTE]
+> Giá và kết quả benchmark thay đổi quá nhanh để ghi vào danh sách. Khi chọn, hãy xem trang giá của từng nhà cung cấp và các bảng xếp hạng bên dưới.
 
 - **So cùng một đơn vị.** STT tính theo giờ âm thanh hoặc giờ kết nối, TTS theo ký tự, token hoặc phút giọng đọc, speech-to-speech theo token âm thanh hoặc theo phút. Hãy quy về chi phí cho một phút hội thoại, tính cả các tính năng cộng thêm như tách người nói.
 - **Kiểm tra khả năng streaming.** Voice agent cần STT trả kết quả từng phần, và TTS stream được âm thanh, đọc được từ văn bản đang sinh dở.
@@ -81,6 +114,8 @@ Giá và kết quả benchmark thay đổi quá nhanh để ghi vào danh sách.
 - **Thử trên âm thanh của chính bạn,** từ đúng khu vực triển khai: độ trễ và độ chính xác phụ thuộc vào ngôn ngữ, giọng, tiếng ồn và mạng. Với tiếng Việt, hãy dựng một bộ test nhỏ từ cuộc gọi thật, có nhiều giọng vùng miền và một chút tiếng ồn.
 
 Các bảng xếp hạng để bắt đầu: [Coval benchmarks](https://github.com/coval-ai/benchmarks) (độ trễ và độ chính xác của các nhà cung cấp STT, TTS và speech-to-speech, cập nhật liên tục, phương pháp công khai), [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard) (tỉ lệ lỗi từ và tốc độ của model nhận dạng giọng nói mở) và [TTS Arena](https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2) (người nghe bình chọn mù).
+
+<div align="right"><a href="#mục-lục">↑ Về mục lục</a></div>
 
 ## Các nhóm trong danh sách
 
@@ -103,15 +138,21 @@ Bảng đầy đủ của từng nhóm nằm ở bản tiếng Anh.
 | [Evaluation and benchmarks](README.md#evaluation-and-benchmarks) | Đo độ trễ, tỉ lệ hoàn thành nhiệm vụ, chất lượng hội thoại. |
 | [Learning resources](README.md#learning-resources) | Hướng dẫn, khoá học và bài viết chuyên sâu. |
 
+<div align="right"><a href="#mục-lục">↑ Về mục lục</a></div>
+
 ## Giọng nói tiếng Việt
 
-Model, dữ liệu và dịch vụ cho voice agent tiếng Việt. Đọc kỹ model card trước khi dùng cho mục đích thương mại: nhiều model tiếng Việt tốt nhất chỉ cho phép dùng phi thương mại.
+Model, dữ liệu và dịch vụ cho voice agent tiếng Việt.
+
+> [!IMPORTANT]
+> Đọc kỹ model card trước khi dùng cho mục đích thương mại: nhiều model tiếng Việt tốt nhất chỉ cho phép dùng phi thương mại.
 
 **Model dạng dịch vụ có hỗ trợ tiếng Việt:** [Soniox](https://soniox.com/platform/vietnamese) cho STT và TTS streaming, [ElevenLabs](https://elevenlabs.io/) cho STT (Scribe) và TTS độ trễ thấp (Flash), và các API speech-to-speech [Gemini Live](https://aistudio.google.com/docs/live-api), [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime). Hãy thử trên chính bản ghi của bạn: độ chính xác thay đổi theo giọng vùng miền, tiếng ồn và từ vựng.
 
 **Model mở đa ngôn ngữ có ghi tiếng Việt trong model card:** STT [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR), [Cohere Transcribe](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026), [Nemotron ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), [Whisper](https://github.com/openai/whisper), [Moonshine](https://github.com/moonshine-ai/moonshine) và [sherpa-onnx](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-vi-2025-04-20) (Zipformer); TTS [OmniVoice](https://github.com/k2-fsa/OmniVoice), [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5), [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), [Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN) (giọng vi_VN), [Magpie TTS Multilingual](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) (NVIDIA Open Model License, được dùng thương mại, fine-tune được bằng NeMo; năm giọng có sẵn đều là người nói tiếng Anh, không clone giọng) và [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) (giấy phép nghiên cứu); đưa giọng nói thẳng vào LLM: [Ultravox](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b); speech-to-speech: [Sophon-Realtime](https://github.com/adventists-ai/sophon-realtime) (full-duplex, Apache-2.0, tiếng Việt nằm trong 14 ngôn ngữ nhóm tác giả liệt kê) và [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) (nghe được tiếng Việt nhưng chỉ nói được 10 ngôn ngữ khác). Có tên trong danh sách ngôn ngữ chưa chắc đã nói tốt tiếng Việt: hãy thử trước khi chọn.
 
-Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện được, hoặc giấy phép của weights nếu chặt hơn. "Not stated" là không ghi giấy phép, "Commercial" là dịch vụ trả phí.
+> [!TIP]
+> Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện được, hoặc giấy phép của weights nếu chặt hơn. "Not stated" là không ghi giấy phép, "Commercial" là dịch vụ trả phí.
 
 ### Nhận dạng giọng nói tiếng Việt
 
@@ -187,6 +228,18 @@ Cột **Giấy phép** ghi giấy phép của code mà GitHub nhận diện đư
 | [Vbee](https://vbee.vn/en) | – | Commercial | TTS với nhiều giọng tiếng Việt, có API. |
 | [Zalo AI](https://ai.zalo.solutions/) | – | Commercial | TTS và ASR tiếng Việt của VNG. |
 
+<div align="right"><a href="#mục-lục">↑ Về mục lục</a></div>
+
 ## Đóng góp
 
 Rất hoan nghênh góp ý. Đọc [CONTRIBUTING.md](CONTRIBUTING.md) rồi mở pull request hoặc issue (viết tiếng Việt cũng được). Khi thêm một dòng vào mục tiếng Việt của [README.md](README.md), hãy thêm dòng tương ứng vào đây với mô tả tiếng Việt; nếu không tiện viết tiếng Việt, cứ chép mô tả tiếng Anh, người duy trì sẽ dịch sau.
+
+<div align="center">
+
+---
+
+**Nếu danh sách này giúp bạn tiết kiệm thời gian, một ⭐ sẽ giúp người khác tìm thấy nó.**
+
+<sub>Do <a href="https://github.com/assistant-core">Assistant Core</a> và cộng đồng duy trì · <a href="#mục-lục">↑ Lên đầu trang</a></sub>
+
+</div>

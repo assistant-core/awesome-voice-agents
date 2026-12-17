@@ -1,14 +1,69 @@
+<div align="center">
+
+<a href="#contents">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+    <img alt="Two sound waves around a glowing orb: the user speaks, the agent thinks, the agent answers" src="assets/banner-light.svg" width="100%">
+  </picture>
+</a>
+
 # Awesome Voice Agents [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-**English** · [Tiếng Việt](README.vi.md)
+**Open-source frameworks, models, tools and guides for building AI agents you can talk to,**<br>
+**from phone bots to AI toys, robots and smart-home devices, including Vietnamese.**
 
-> Open-source frameworks, models, tools and guides for building AI agents you can talk to, from phone bots to AI toys, robots and smart-home devices, including Vietnamese.
+[![Last commit](https://img.shields.io/github/last-commit/vectornguyen76/awesome-voice-agents?style=flat&label=updated&color=0891b2)](https://github.com/vectornguyen76/awesome-voice-agents/commits/main)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-e11d48?style=flat)](CONTRIBUTING.md)
+
+**[Start here](#start-here)** · **[How it works](#how-a-voice-agent-works)** · **[Contents](#contents)** · **[Vietnamese voice](#vietnamese-voice)** · **[Contribute](CONTRIBUTING.md)**
+
+🇬🇧 **English** · 🇻🇳 [Tiếng Việt](README.vi.md)
+
+</div>
 
 A voice agent listens, thinks and answers out loud quickly enough to feel like a conversation. Building one means more than an LLM: you need audio transport, voice activity detection, streaming speech recognition, turn detection, speech synthesis, interruption handling and a way to test it all. This list collects the open-source projects and services we found useful for each of those parts, including Vietnamese speech, devices and IoT (XiaoZhi ESP32, AI toys, robots, wearables, smart home) and speaker recognition (voiceprint).
 
-Every entry was checked before it went in: each GitHub repository exists under its current name and is not archived, and each Hugging Face model or dataset is live. A few projects without recent commits stay because they are still common references. Licences are mentioned when the model weights are more restrictive than the code. Maintained by [Assistant Core](https://github.com/assistant-core).
+> [!NOTE]
+> **Every entry was checked before it went in:** each GitHub repository exists under its current name and is not archived, and each Hugging Face model or dataset is live. CI re-checks them every week. A few projects without recent commits stay because they are still common references. Licences are mentioned when the model weights are more restrictive than the code. Maintained by [Assistant Core](https://github.com/assistant-core).
 
 ## Contents
+
+<table align="center">
+  <tr>
+    <td align="center" width="25%"><a href="#how-a-voice-agent-works">🧭<br><b>How it works</b></a><br><sub>The cascade, step by step</sub></td>
+    <td align="center" width="25%"><a href="#start-here">🚀<br><b>Start here</b></a><br><sub>One pick for each need</sub></td>
+    <td align="center" width="25%"><a href="#comparing-providers">⚖️<br><b>Comparing providers</b></a><br><sub>Pricing and leaderboards</sub></td>
+    <td align="center" width="25%"><a href="#frameworks">🧩<br><b>Frameworks</b></a><br><sub>Agent loops, platforms, SDKs</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="#telephony-and-transport">📞<br><b>Telephony</b></a><br><sub>SIP, WebRTC, WebSocket</sub></td>
+    <td align="center" width="25%"><a href="#voice-activity-detection-and-audio-cleanup">🎚️<br><b>VAD and cleanup</b></a><br><sub>Speech detection, denoising</sub></td>
+    <td align="center" width="25%"><a href="#turn-detection">⏱️<br><b>Turn detection</b></a><br><sub>Knowing when to reply</sub></td>
+    <td align="center" width="25%"><a href="#speaker-recognition-voiceprint">🪪<br><b>Speaker recognition</b></a><br><sub>Voiceprints, diarization</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="#speech-to-text">👂<br><b>Speech-to-text</b></a><br><sub>Models, servers, on-device</sub></td>
+    <td align="center" width="25%"><a href="#text-to-speech">🗣️<br><b>Text-to-speech</b></a><br><sub>Fast, expressive, cloning</sub></td>
+    <td align="center" width="25%"><a href="#speech-to-speech-models">🔁<br><b>Speech-to-speech</b></a><br><sub>Full duplex and realtime</sub></td>
+    <td align="center" width="25%"><a href="#wake-word">🔔<br><b>Wake word</b></a><br><sub>Always-on keyword spotting</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="#devices-and-iot">🤖<br><b>Devices and IoT</b></a><br><sub>ESP32, toys, robots, home</sub></td>
+    <td align="center" width="25%"><a href="#vietnamese-voice">🇻🇳<br><b>Vietnamese voice</b></a><br><sub>STT, TTS, data, local APIs</sub></td>
+    <td align="center" width="25%"><a href="#voice-for-coding-agents">⌨️<br><b>Coding agents</b></a><br><sub>Talk to your coding agent</sub></td>
+    <td align="center" width="25%"><a href="#commercial-speech-apis">☁️<br><b>Commercial APIs</b></a><br><sub>Hosted STT, TTS, platforms</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="#evaluation-and-benchmarks">📊<br><b>Evaluation</b></a><br><sub>Test before you launch</sub></td>
+    <td align="center" width="25%"><a href="#learning-resources">📚<br><b>Learning</b></a><br><sub>Guides and courses</sub></td>
+    <td align="center" width="25%"><a href="#related-lists">🔗<br><b>Related lists</b></a><br><sub>More curated lists</sub></td>
+    <td align="center" width="25%"><a href="#contributing">🤝<br><b>Contributing</b></a><br><sub>Add or fix an entry</sub></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Full contents</b></summary>
 
 - [How a voice agent works](#how-a-voice-agent-works)
 - [Start here](#start-here)
@@ -65,6 +120,8 @@ Every entry was checked before it went in: each GitHub repository exists under i
 - [Related lists](#related-lists)
 - [Contributing](#contributing)
 
+</details>
+
 ## How a voice agent works
 
 Most production agents are a **cascade**: separate models for hearing, thinking and speaking, connected by streams so each stage starts before the previous one finishes.
@@ -79,6 +136,15 @@ flowchart LR
     L -- text stream --> X[Streaming TTS]
     X -- audio --> T
     V -.->|"barge-in: user talks over the agent"| X
+
+    classDef edge fill:#334155,stroke:#94a3b8,color:#ffffff
+    classDef listen fill:#0e7490,stroke:#22d3ee,color:#ffffff
+    classDef think fill:#6d28d9,stroke:#a78bfa,color:#ffffff
+    classDef speak fill:#be123c,stroke:#fb7185,color:#ffffff
+    class U,T edge
+    class V,S listen
+    class D,L think
+    class X speak
 ```
 
 - **Transport** carries audio both ways. WebRTC handles jitter and echo cancellation for browsers and apps; phone calls arrive over SIP or a media-stream WebSocket. See [Telephony and transport](#telephony-and-transport).
@@ -92,6 +158,8 @@ flowchart LR
 The alternative is a **[speech-to-speech model](#speech-to-speech-models)** that hears and speaks directly. It is faster and keeps tone of voice, but you get less control over exactly what is said, and fewer choices of model and voice. A newer variant splits the work: a full-duplex voice model keeps talking with the user while it delegates reasoning and tools to a separate backend model or to your own agent (see "Live or realtime?" under [Speech-to-speech models](#speech-to-speech-models)).
 
 Latency adds up across every stage, plus the network. Measure it end to end, from the moment the user stops speaking to the first audio they hear, and see [Evaluation and benchmarks](#evaluation-and-benchmarks) for tools that do it.
+
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
 
 ## Start here
 
@@ -114,11 +182,15 @@ Common starting points for each need, not a ranking. Each name links to its entr
 | Vietnamese | [PhoWhisper](https://huggingface.co/vinai/PhoWhisper-large) or [VietASR](https://github.com/dangvansam/viet-asr) to listen, [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) to speak; [Soniox](https://soniox.com/platform/vietnamese) as a hosted streaming API for both | [Vietnamese voice](#vietnamese-voice) |
 | Tests before launch | [τ²-bench](https://github.com/sierra-research/tau2-bench) for tasks, [voicetest](https://github.com/voicetestdev/voicetest) for simulated calls | [Evaluation and benchmarks](#evaluation-and-benchmarks) |
 
-The **License** column shows the code licence GitHub detects, or the model-weights licence when that is stricter (for example `CC-BY-NC (weights)`). "Other" means a custom or undetected licence: read it before shipping. "Commercial" marks paid services.
+> [!TIP]
+> **Reading the License column.** It shows the code licence GitHub detects, or the model-weights licence when that is stricter (for example `CC-BY-NC (weights)`). "Other" means a custom or undetected licence: read it before shipping. "Commercial" marks paid services.
+
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
 
 ## Comparing providers
 
-Prices and benchmark results change too often to keep in a list. Check each provider's own pricing page and the leaderboards below when you choose.
+> [!NOTE]
+> Prices and benchmark results change too often to keep in a list. Check each provider's own pricing page and the leaderboards below when you choose.
 
 - **Compare like for like.** Speech-to-text is billed per hour of audio or per hour of connection, text-to-speech per character, token or minute of speech, and speech-to-speech per audio token or per minute. Work out the cost of one minute of conversation, including add-ons such as diarization.
 - **Check streaming.** An agent needs speech-to-text that returns partial results and text-to-speech that streams audio and can start from partial text.
@@ -130,6 +202,8 @@ Leaderboards to start from:
 - [Coval benchmarks](https://github.com/coval-ai/benchmarks): continuously updated latency and accuracy results for speech-to-text, text-to-speech and speech-to-speech providers, with an open methodology.
 - [Open ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard): word error rate and speed of open speech recognition models.
 - [TTS Arena](https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2): blind listener votes on text-to-speech models and services.
+
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
 
 ## Frameworks
 
@@ -197,6 +271,8 @@ Full products with a dashboard, phone numbers and workflow builders: open-source
 | [Twilio + OpenAI Realtime](https://github.com/twilio-samples/speech-assistant-openai-realtime-api-python) | ![GitHub stars](https://badgen.net/github/stars/twilio-samples/speech-assistant-openai-realtime-api-python) | MIT | Minimal phone assistant bridging Twilio Media Streams to the OpenAI Realtime API. |
 | [Realtime phone agents course](https://github.com/neural-maze/realtime-phone-agents-course) | ![GitHub stars](https://badgen.net/github/stars/neural-maze/realtime-phone-agents-course) | MIT | Hands-on course on building phone agents with FastRTC and Twilio. |
 
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
+
 ## Telephony and transport
 
 How audio gets to the agent: WebRTC for browsers and apps, SIP for the phone network.
@@ -212,6 +288,8 @@ How audio gets to the agent: WebRTC for browsers and apps, SIP for the phone net
 | [VoiceBlender](https://github.com/VoiceBlender/voiceblender) | ![GitHub stars](https://badgen.net/github/stars/VoiceBlender/voiceblender) | MIT | SIP and WebRTC call control with mixing, recording and pluggable AI agents behind a REST API. |
 | [sipgate SIP Stream Bridge](https://github.com/sipgate/sipgate-sip-stream-bridge) | ![GitHub stars](https://badgen.net/github/stars/sipgate/sipgate-sip-stream-bridge) | MIT | Speaks the Twilio Media Streams WebSocket protocol on plain SIP, so Twilio-targeted agents run on any SIP trunk. |
 | [Twilio Media Streams](https://www.twilio.com/docs/voice/media-streams) | – | Commercial | Streams raw call audio over WebSocket; the most common way to put an agent on a phone number. |
+
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
 
 ## Voice activity detection and audio cleanup
 
@@ -246,6 +324,8 @@ Noise suppression removes sounds that are not speech: traffic, fans, keyboards. 
 | [ai-coustics](https://docs.ai-coustics.com/) | – | Commercial | On-device speech enhancement SDK tuned to improve STT for voice agents, with voice-focus models that also suppress background speakers. Available as a Pipecat filter and in LiveKit. |
 | [LiveKit docs: noise cancellation](https://docs.livekit.io/transport/media/noise-cancellation/) | – | – | Explains noise suppression versus voice isolation and when to apply each in a voice agent. |
 
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
+
 ## Turn detection
 
 Deciding when the user has finished speaking. A fixed silence timeout either cuts people off or feels slow; these models use the words, the audio, or both.
@@ -259,9 +339,14 @@ Deciding when the user has finished speaking. A fixed silence timeout either cut
 | [Fish Audio Realtime1-Mini ATD](https://huggingface.co/fishaudio/realtime1-mini-atd) | Hugging Face | Other | Audio turn detector that decides every 320 ms whether the user ended a turn, interrupted, or only said "uh-huh", given whether the agent is speaking. 4.9B parameters, about 9.3 GiB of GPU memory; 10 languages, not Vietnamese. Fish Audio Community License: commercial use is free only below USD 500,000 annual revenue, and offering it to others as an inference API is not licensed. |
 | [LiveKit docs: turn detection](https://docs.livekit.io/agents/logic/turns/turn-detector/) | – | – | How VAD, STT endpointing and the turn-detector model combine, with tuning advice. |
 
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
+
 ## Speaker recognition (voiceprint)
 
-Telling who is speaking. Agents use it to greet a known user, answer only the device owner and ignore the TV, or label speakers in a meeting. A voiceprint should not be the only check before a sensitive action: the voice-cloning models in [Text-to-speech](#text-to-speech) can fool many of them, so pair it with spoofing detection or a second factor.
+Telling who is speaking. Agents use it to greet a known user, answer only the device owner and ignore the TV, or label speakers in a meeting.
+
+> [!WARNING]
+> A voiceprint should not be the only check before a sensitive action: the voice-cloning models in [Text-to-speech](#text-to-speech) can fool many of them, so pair it with spoofing detection or a second factor.
 
 ### Speaker verification and voiceprints
 
@@ -317,6 +402,8 @@ Detect synthetic or replayed voices, and mark your own agent's audio so it can b
 | :--- | :--- | :--- | :--- |
 | [VoxCeleb](https://www.robots.ox.ac.uk/~vgg/data/voxceleb/) | – | – | The standard benchmark for speaker recognition: over 7,000 celebrities from YouTube interviews. |
 
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
+
 ## Speech-to-text
 
 For agents, streaming matters as much as accuracy: partial results while the user speaks and a fast final result when they stop.
@@ -360,6 +447,8 @@ For agents, streaming matters as much as accuracy: partial results while the use
 | [FluidAudio](https://github.com/FluidInference/FluidAudio) | ![GitHub stars](https://badgen.net/github/stars/FluidInference/FluidAudio) | Apache-2.0 | Swift package running STT, TTS, VAD and diarization models on Core ML. |
 | [speech-swift](https://github.com/soniqo/speech-swift) | ![GitHub stars](https://badgen.net/github/stars/soniqo/speech-swift) | Apache-2.0 | ASR, TTS, VAD and diarization for Apple Silicon on MLX and Core ML. |
 | [mlx-audio](https://github.com/Neywa-Labs/mlx-audio) | ![GitHub stars](https://badgen.net/github/stars/Neywa-Labs/mlx-audio) | MIT | TTS, STT and speech-to-speech on Apple's MLX. |
+
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
 
 ## Text-to-speech
 
@@ -406,6 +495,8 @@ For agents, look at time to first audio, streaming input (start speaking before 
 | [Chatterbox TTS API](https://github.com/travisvn/chatterbox-tts-api) | ![GitHub stars](https://badgen.net/github/stars/travisvn/chatterbox-tts-api) | AGPL-3.0 | OpenAI-compatible local API for Chatterbox. |
 | [faster-qwen3-tts](https://github.com/andimarafioti/faster-qwen3-tts) | ![GitHub stars](https://badgen.net/github/stars/andimarafioti/faster-qwen3-tts) | MIT | Real-time streaming inference for Qwen3-TTS. |
 | [SGLang-Omni](https://github.com/sgl-project/sglang-omni) | ![GitHub stars](https://badgen.net/github/stars/sgl-project/sglang-omni) | Apache-2.0 | High-throughput serving runtime for omni and speech models. |
+
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
 
 ## Speech-to-speech models
 
@@ -480,6 +571,8 @@ Checked against each project's README, model card and licence on 2026-12-17. "No
 | [xAI Grok Voice](https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech) | – | Commercial | Grok speech-to-speech over a Realtime-style WebSocket, with server VAD, function calling and hosted search tools. |
 | [Azure Voice Live](https://learn.microsoft.com/azure/ai-services/speech-service/voice-live) | – | Commercial | Managed voice layer on Azure: realtime models or text models with Azure speech around them, plus server-side noise suppression, echo cancellation and avatars. |
 
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
+
 ## Wake word
 
 | Name | Stars | License | Description |
@@ -488,6 +581,8 @@ Checked against each project's README, model card and licence on 2026-12-17. "No
 | [microWakeWord](https://github.com/kahrendt/microWakeWord) | ![GitHub stars](https://badgen.net/github/stars/kahrendt/microWakeWord) | Apache-2.0 | Wake-word training framework for microcontrollers; used by ESPHome voice devices. |
 | [Porcupine](https://github.com/Picovoice/porcupine) | ![GitHub stars](https://badgen.net/github/stars/Picovoice/porcupine) | Commercial, free tier | Commercial on-device wake-word engine, free for personal use. |
 | [ESP-SR](https://github.com/espressif/esp-sr) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-sr) | Other | Espressif's speech library: WakeNet wake words, MultiNet commands and an audio front end. |
+
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
 
 ## Devices and IoT
 
@@ -548,7 +643,10 @@ Voice agents in hardware: AI toys and companions, desktop robots (embodied AI), 
 
 ### AI toys and companions
 
-Talking plush toys, desk companions and kids' devices. Most stream to a cloud model; check what audio leaves the device and who stores it before building one for children.
+Talking plush toys, desk companions and kids' devices. Most stream to a cloud model.
+
+> [!CAUTION]
+> Check what audio leaves the device and who stores it before building one for children.
 
 | Name | Stars | License | Description |
 | :--- | :--- | :--- | :--- |
@@ -600,9 +698,16 @@ Desktop and companion robots, where the agent also moves: the LLM calls tools fo
 | [Mochi (web)](https://github.com/assistant-core/character-web) | ![GitHub stars](https://badgen.net/github/stars/assistant-core/character-web) | MIT | Voice-first 3D character for the browser, with a small broker that gives the page a one-time session so the API key stays on the server (needs an Assistant Core account). From the maintainers of this list. |
 | [Mochi (iOS)](https://github.com/assistant-core/character-ios) | ![GitHub stars](https://badgen.net/github/stars/assistant-core/character-ios) | MIT | Native SwiftUI and Metal port of the same character. From the maintainers of this list. |
 
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
+
 ## Vietnamese voice
 
-Models, data and services for Vietnamese agents. Check each model card before commercial use: several of the best Vietnamese models are non-commercial. This section is also in the [Vietnamese guide](README.vi.md#giọng-nói-tiếng-việt).
+Models, data and services for Vietnamese agents.
+
+> [!IMPORTANT]
+> Check each model card before commercial use: several of the best Vietnamese models are non-commercial.
+
+This section is also in the [Vietnamese guide](README.vi.md#giọng-nói-tiếng-việt).
 
 **Hosted models with Vietnamese support:** [Soniox](https://soniox.com/platform/vietnamese) for streaming STT and TTS, [ElevenLabs](https://elevenlabs.io/) for STT (Scribe) and low-latency TTS (Flash), and the speech-to-speech APIs [Gemini Live](https://aistudio.google.com/docs/live-api) and [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime). Try them on your own recordings: accuracy varies with accent, background noise and vocabulary.
 
@@ -682,6 +787,8 @@ Models, data and services for Vietnamese agents. Check each model card before co
 | [Vbee](https://vbee.vn/en) | – | Commercial | TTS with many Vietnamese voices and an API. |
 | [Zalo AI](https://ai.zalo.solutions/) | – | Commercial | Vietnamese TTS and ASR from VNG. |
 
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
+
 ## Voice for coding agents
 
 Talk to Claude Code, Codex and other coding agents, and hear them answer.
@@ -694,6 +801,8 @@ Talk to Claude Code, Codex and other coding agents, and hear them answer.
 | [mcp-server-whisper](https://github.com/arcaputo3/mcp-server-whisper) | ![GitHub stars](https://badgen.net/github/stars/arcaputo3/mcp-server-whisper) | MIT | MCP server for transcribing audio with OpenAI. |
 | [Handy](https://github.com/cjpais/Handy) | ![GitHub stars](https://badgen.net/github/stars/cjpais/Handy) | MIT | Offline, open-source push-to-talk dictation app for desktop, built on Whisper and Parakeet. |
 | [Voicebox](https://github.com/jamiepine/voicebox) | ![GitHub stars](https://badgen.net/github/stars/jamiepine/voicebox) | MIT | Open-source voice studio for cloning voices, dictation and speech generation. |
+
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
 
 ## Commercial speech APIs
 
@@ -726,6 +835,8 @@ Hosted STT and TTS commonly plugged into the frameworks above. The list is not e
 | [Retell AI](https://www.retellai.com/) | – | Commercial | Platform for phone agents with its own turn-taking model. |
 | [Bland](https://www.bland.ai/) | – | Commercial | Enterprise phone agents. |
 
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
+
 ## Evaluation and benchmarks
 
 Measure what users feel: time to first audio, interruptions handled, tasks completed. Tool-call accuracy alone does not tell you that.
@@ -738,6 +849,8 @@ Measure what users feel: time to first audio, interruptions handled, tasks compl
 | [Coval benchmarks](https://github.com/coval-ai/benchmarks) | ![GitHub stars](https://badgen.net/github/stars/coval-ai/benchmarks) | Apache-2.0 | Reproducible latency and accuracy benchmarks for TTS, STT and speech-to-speech providers. |
 | [Open ASR Leaderboard](https://github.com/huggingface/open_asr_leaderboard) | ![GitHub stars](https://badgen.net/github/stars/huggingface/open_asr_leaderboard) | Apache-2.0 | Code behind the Hugging Face Open ASR Leaderboard ([live board](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard)). |
 | [TTS Arena](https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2) | – | – | Blind pairwise voting on TTS models and services. |
+
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
 
 ## Learning resources
 
@@ -753,6 +866,8 @@ Measure what users feel: time to first audio, interruptions handled, tasks compl
 | [voiceai notes](https://github.com/mahimairaja/voiceai) | ![GitHub stars](https://badgen.net/github/stars/mahimairaja/voiceai) | MIT | Notes and links for people building voice agents. |
 | [Voice agent architectures (OpenAI)](https://developers.openai.com/api/docs/guides/voice-agents) | – | – | When to use GPT-Live, the Realtime API or a chained STT → LLM → TTS pipeline. |
 
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
+
 ## Related lists
 
 | Name | Stars | License | Description |
@@ -764,6 +879,18 @@ Measure what users feel: time to first audio, interruptions handled, tasks compl
 | [whobot-ai/awesome-voice-agents](https://github.com/whobot-ai/awesome-voice-agents) | ![GitHub stars](https://badgen.net/github/stars/whobot-ai/awesome-voice-agents) | CC0-1.0 | A broader voice agent list in English and Chinese, and the inspiration for this one. |
 | [Awesome-Full-Duplex-SDM](https://github.com/Ruiqi-Yan/Awesome-Full-Duplex-SDM) | ![GitHub stars](https://badgen.net/github/stars/Ruiqi-Yan/Awesome-Full-Duplex-SDM) | Not stated | Papers, models, datasets and benchmarks for full-duplex spoken dialogue, updated as new models appear. |
 
+<div align="right"><a href="#contents">↑ Back to contents</a></div>
+
 ## Contributing
 
 Suggestions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request or an issue. Each entry needs a working link, a one-line description in your own words, and a clear connection to building voice agents.
+
+<div align="center">
+
+---
+
+**If this list saved you time, a ⭐ helps others find it.**
+
+<sub>Curated by <a href="https://github.com/assistant-core">Assistant Core</a> and contributors · <a href="#contents">↑ Back to top</a></sub>
+
+</div>

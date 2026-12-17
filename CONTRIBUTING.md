@@ -15,7 +15,7 @@ We leave out: landing pages without docs or an API, wrappers that add little to 
 
 ## Adding an entry
 
-1. Pick the most specific section. If nothing fits, say so in the pull request; don't create a section for one entry.
+1. Pick the most specific section. If nothing fits, say so in the pull request; don't create a section for one entry. Keep headings plain text (no emoji): other pages link to their anchors. A new top-level section also needs a card in the grid under **Contents**.
 2. Add a row in the same format as its neighbours:
 
    ```markdown
