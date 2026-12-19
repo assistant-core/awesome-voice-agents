@@ -906,6 +906,7 @@ Hosted STT and TTS commonly plugged into the frameworks above. The list is not e
 | [Vapi](https://vapi.ai/) | – | Commercial | Developer platform for phone and web voice agents. |
 | [Retell AI](https://www.retellai.com/) | – | Commercial | Platform for phone agents with its own turn-taking model. |
 | [Bland](https://www.bland.ai/) | – | Commercial | Enterprise phone agents. |
+| [VoiceTrim](https://voicetrim.ai/docs) | – | Commercial | Proxy for existing voice agents that caches prompts, reuses exact repeated speech and reports cost per agent; on Retell it covers the model only. |
 
 <div align="right"><a href="#contents">↑ Back to contents</a></div>
 
